@@ -111,7 +111,7 @@
     .work-item { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(2.5rem, 6vw, 5rem) 0; border-bottom: 1px solid #ffffff42; }
     .work-index { padding-top: .7rem; color: var(--dark-muted); font-size: .68rem; }
     .work-main { min-width: 0; }
-    .work-meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .7rem; color: var(--dark-muted); font-size: .68rem; }
+    .work-meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .7rem; color: var(--dark-muted); font-size: .8rem; }
     .work-main h3 { margin: 0; font-size: clamp(2.4rem, 5.6vw, 5.4rem); font-weight: 550; letter-spacing: -.075em; line-height: .98; }
     .work-title-link { display: inline-block; min-height: 2.8rem; color: inherit; text-decoration: none; }
     .work-title-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
@@ -120,12 +120,12 @@
     .work-links a { display: inline-flex; min-height: 2.8rem; align-items: center; font-size: .84rem; font-weight: 650; text-underline-offset: .25rem; }
     .work-links a:hover { text-decoration-thickness: 2px; }
     .plugin-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 2rem; background: #ffffff42; border: 1px solid #ffffff42; }
-    .plugin-case { display: flex; min-height: 13rem; flex-direction: column; align-items: flex-start; padding: clamp(1.2rem, 3vw, 2rem); background: var(--dark); text-decoration: none; }
+    .plugin-case { display: flex; min-height: 15rem; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--dark); text-decoration: none; }
     .plugin-case:hover { background: #1b1b19; }
-    .plugin-case h4 { margin: 0; font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 550; letter-spacing: -.055em; }
-    .plugin-case p { max-width: 31rem; margin: .65rem 0 1rem; color: #c2c2be; font-size: .92rem; }
-    .plugin-case span { margin-top: auto; font-size: .78rem; text-decoration: underline; text-underline-offset: .25rem; }
-    .module-note { margin: 1.2rem 0 0; color: var(--dark-muted); font-size: .83rem; }
+    .plugin-case h4 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 550; letter-spacing: -.055em; }
+    .plugin-case p { max-width: 34rem; margin: .8rem 0 1.2rem; color: #d0d0cc; font-size: 1.08rem; line-height: 1.55; }
+    .plugin-case span { margin-top: auto; font-size: .92rem; text-decoration: underline; text-underline-offset: .25rem; }
+    .module-note { margin: 1.4rem 0 0; color: #d0d0cc; font-size: 1rem; line-height: 1.6; }
     .experience { background: var(--paper); }
     .current-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); margin-bottom: clamp(4rem, 8vw, 7rem); }
     .role { padding-top: .85rem; border-top: 1px solid var(--ink); }
@@ -173,7 +173,7 @@
       .section-head h2 { max-width: 15ch; }
       .work-item { grid-template-columns: 2.4rem minmax(0, 1fr); gap: .7rem; }
       .plugin-pair, .current-grid, .stack-grid { grid-template-columns: 1fr; }
-      .plugin-case { min-height: 10rem; }
+      .plugin-case { min-height: 12rem; }
       .past-head { display: block; }
       .past-head p { margin-top: .4rem; }
       .past-row { grid-template-columns: 1fr; gap: .45rem; }
@@ -262,22 +262,21 @@
           <article class="work-item">
             <div class="work-index">02 / Paper</div>
             <div class="work-main">
-              <p class="work-meta"><span>Java</span><span>11 standalone plugins</span><span>Shared utilities</span></p>
+              <p class="work-meta"><span>Java</span><span>11 standalone plugins</span></p>
               <h3><a class="work-title-link" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">BreadSMP Plugins ↗</a></h3>
-              <p>A set of server plugins I build for BreadSMP. It covers gameplay, economy, land claims, duels, rankings, origins, server utilities, and a Discord bridge.</p>
               <div class="plugin-pair">
                 <a class="plugin-case" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadsteal" target="_blank" rel="noopener noreferrer">
                   <h4>BreadSteal</h4>
-                  <p>LifeSteal hearts stored by player UUID, signed heart fragments, kill transfers, revives, and protected-world checks.</p>
+                  <p>Players steal hearts on kills, craft heart fragments, gift hearts, and revive one another.</p>
                   <span>Read the docs and source ↗</span>
                 </a>
                 <a class="plugin-case" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadmoney" target="_blank" rel="noopener noreferrer">
                   <h4>BreadMoney</h4>
-                  <p>In-game balances stored in cents, signed cash notes, configurable transfer limits, and withdrawals that return overflow.</p>
+                  <p>Balances and transfers use integer cents. Cash notes are signed, and withdrawals return items that do not fit.</p>
                   <span>Read the docs and source ↗</span>
                 </a>
               </div>
-              <p class="module-note">Also in the suite: BreadRanked, BreadLands, BreadDuel, BreadAnarchy, BreadOrigins, BreadBridge, ValeEssentials, ValeRefunds, and KissMarryKill.</p>
+              <p class="module-note">Also included: BreadRanked, BreadLands, BreadDuel, BreadAnarchy, BreadOrigins, BreadBridge, ValeEssentials, ValeRefunds, and KissMarryKill.</p>
               <div class="work-links"><a href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">Plugin repository ↗</a></div>
             </div>
           </article>
