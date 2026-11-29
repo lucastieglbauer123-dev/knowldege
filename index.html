@@ -63,30 +63,35 @@
     .nav-links .nav-github { border-left: 1px solid var(--rule); padding-left: clamp(1rem, 3vw, 2.3rem); }
     .menu { display: none; }
     .hero {
-      min-height: min(57rem, calc(100svh - 5rem));
+      min-height: min(62rem, calc(100svh - 5rem));
       display: grid;
-      grid-template-rows: minmax(16rem, 1fr) auto;
+      grid-template-rows: minmax(24rem, 1fr) auto;
       padding-top: clamp(2.1rem, 5vh, 4.3rem);
       padding-bottom: clamp(2.5rem, 6vh, 5rem);
     }
-    .hero-art { display: grid; place-items: center; min-height: 18rem; padding: 1.2rem 0; }
-    .cube-control { display: grid; width: min(100%, 24rem); min-height: 18rem; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-    .cube-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
-    .cube-control.is-dragging { cursor: grabbing; }
-    .cube-control.is-dragging .cube-spinner { animation-play-state: paused; }
-    .cube-stage { position: relative; display: grid; width: 100%; height: 18rem; place-items: center; perspective: 900px; }
-    .cube-stage::before { position: absolute; width: 15rem; aspect-ratio: 1; border: 1px solid var(--rule); border-radius: 50%; content: ""; }
-    .cube-stage::after { position: absolute; bottom: .3rem; width: 9rem; height: 1rem; border-radius: 50%; background: #000; opacity: .12; filter: blur(13px); content: ""; }
-    .cube-spinner { --cube-size: clamp(7.5rem, 15vw, 9.5rem); --cube-duration: 22s; position: relative; z-index: 1; width: var(--cube-size); height: var(--cube-size); transform-style: preserve-3d; animation: cube-turn var(--cube-duration) linear infinite; }
-    .cube { position: relative; width: 100%; height: 100%; transform: rotateX(-18deg) rotateY(25deg); transform-style: preserve-3d; }
-    .cube-face { position: absolute; inset: 0; border: 1px solid #111; backface-visibility: visible; background-color: #f3f3f1; background-image: linear-gradient(#1112 1px, transparent 1px), linear-gradient(90deg, #1112 1px, transparent 1px); background-size: 25% 25%; }
-    .cube-front { transform: translateZ(calc(var(--cube-size) / 2)); background-color: #fff; }
-    .cube-back { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); background-color: #d9d9d5; }
-    .cube-right { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #c8c8c4; }
-    .cube-left { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #e7e7e3; }
-    .cube-top { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #fafaf8; }
-    .cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #bdbdb9; }
-    @keyframes cube-turn { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(336deg) rotateY(360deg); } }
+    .hero-art { display: grid; place-items: center; min-height: 24rem; padding: .5rem 0 1.5rem; }
+    .orbit-control { display: grid; width: min(100%, 52rem); height: clamp(24rem, 38vw, 31rem); place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .orbit-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
+    .orbit-control.is-dragging { cursor: grabbing; }
+    .orbit-stage { position: relative; width: 100%; height: 100%; overflow: visible; perspective: 1050px; }
+    .orbit-scene { position: absolute; inset: 0; transform: rotateX(-12deg) rotateY(-12deg); transform-style: preserve-3d; will-change: transform; }
+    .orbit-path { position: absolute; top: 50%; left: 50%; border: 1px solid #1112; border-radius: 50%; pointer-events: none; }
+    .orbit-path-one { width: 76%; height: 58%; transform: translate(-50%, -50%) rotateX(67deg) rotateZ(-12deg); }
+    .orbit-path-two { width: 71%; height: 65%; transform: translate(-50%, -50%) rotateY(62deg) rotateZ(31deg); opacity: .72; }
+    .orbit-path-three { width: 84%; height: 47%; transform: translate(-50%, -50%) rotateX(74deg) rotateY(-53deg); opacity: .55; }
+    .orbit-shadow { position: absolute; top: 62%; left: 50%; width: 14rem; height: 2rem; border-radius: 50%; background: #000; opacity: .1; filter: blur(22px); transform: translateX(-50%) translateZ(-75px); }
+    .orbit-sphere { --sphere-size: clamp(10rem, 20vw, 14rem); position: absolute; top: 50%; left: 50%; width: var(--sphere-size); height: var(--sphere-size); margin: calc(var(--sphere-size) / -2); overflow: hidden; border: 1px solid #1118; border-radius: 50%; background: radial-gradient(circle at 31% 24%, #fff 0 4%, #f2f2ef 12%, #cdcdca 34%, #858581 68%, #282827 100%); box-shadow: inset -16px -13px 26px #0005, inset 7px 6px 18px #fff9, 0 22px 34px #0002; transform-style: preserve-3d; will-change: transform; }
+    .orbit-sphere::before { position: absolute; inset: -1px 0; border: 1px solid #1114; border-radius: 50%; background: linear-gradient(90deg, transparent 48%, #1112 50%, transparent 52%); content: ""; transform: scaleX(.42) rotate(18deg); }
+    .orbit-sphere::after { position: absolute; inset: 23% -2%; border: 1px solid #1114; border-radius: 50%; content: ""; transform: rotate(-17deg); }
+    .orbit-cube { --cube-size: 2.4rem; position: absolute; top: 50%; left: 50%; width: var(--cube-size); height: var(--cube-size); margin: calc(var(--cube-size) / -2); transform-style: preserve-3d; will-change: transform; }
+    .voxel { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+    .voxel-face { position: absolute; inset: 0; border: 1px solid #181817; backface-visibility: visible; }
+    .voxel-front { background: #f8f8f6; transform: translateZ(calc(var(--cube-size) / 2)); }
+    .voxel-back { background: #bcbcb8; transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
+    .voxel-right { background: #999995; transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
+    .voxel-left { background: #e6e6e2; transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+    .voxel-top { background: #fff; transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
+    .voxel-bottom { background: #777773; transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
     .hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
@@ -111,25 +116,24 @@
     .section { padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
     .section-head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
     .section-head h2 { max-width: 16ch; margin: 0 auto; font-size: clamp(2.7rem, 5vw, 5.2rem); font-weight: 550; letter-spacing: -.075em; line-height: .98; }
+    .capabilities { border-top: 1px solid var(--rule); }
+    .capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .capability { min-width: 0; padding: clamp(1.4rem, 2.5vw, 2.2rem); border: 1px solid var(--rule); border-radius: .55rem; }
+    .capability-type { margin-bottom: 1.2rem; color: var(--quiet); font-family: ui-monospace, monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+    .capability h3 { margin-bottom: 1rem; font-size: clamp(1.55rem, 2.5vw, 2.1rem); font-weight: 580; letter-spacing: -.055em; }
+    .capability ul, .project-features { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+    .capability li, .project-features li { position: relative; padding-left: 1.1rem; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+    .capability li::before, .project-features li::before { position: absolute; top: .72em; left: 0; width: .3rem; height: .3rem; background: var(--ink); content: ""; }
     .work { background: var(--paper); color: var(--ink); }
-    .work-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-    .work-item { display: flex; min-width: 0; flex-direction: column; gap: 1.2rem; padding: clamp(1.4rem, 2.7vw, 2.4rem); border: 1px solid var(--rule); border-radius: .6rem; background: var(--paper); }
-    .work-index { color: var(--quiet); font-size: .68rem; }
-    .work-main { min-width: 0; }
-    .work-meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .7rem; color: var(--quiet); font-size: .8rem; }
-    .work-main h3 { margin: 0; font-size: clamp(2.1rem, 3.3vw, 3.4rem); font-weight: 550; letter-spacing: -.075em; line-height: .98; }
-    .work-title-link { display: inline-block; min-height: 2.8rem; color: inherit; text-decoration: none; }
-    .work-title-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-    .work-main > p { max-width: 48rem; margin: 1.15rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.16rem); }
-    .work-links { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-top: 1.2rem; }
-    .work-links a { display: inline-flex; min-height: 2.8rem; align-items: center; font-size: .84rem; font-weight: 650; text-underline-offset: .25rem; }
-    .work-links a:hover { text-decoration-thickness: 2px; }
-    .plugin-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.3rem; }
-    .plugin-case { display: flex; min-height: 12rem; flex-direction: column; align-items: flex-start; padding: 1.1rem; border: 1px solid var(--rule); border-radius: .4rem; background: var(--paper); text-decoration: none; }
-    .plugin-case:hover { background: #f4f4f1; }
-    .plugin-case h4 { margin: 0; font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 600; letter-spacing: -.045em; }
-    .plugin-case p { max-width: 34rem; margin: .6rem 0 1rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
-    .plugin-case span { margin-top: auto; font-size: .8rem; text-decoration: underline; text-underline-offset: .25rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .project-card { display: flex; min-width: 0; min-height: 24rem; flex-direction: column; align-items: flex-start; padding: clamp(1.4rem, 2.7vw, 2.25rem); border: 1px solid var(--rule); border-radius: .55rem; background: var(--paper); }
+    .project-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: 1.2rem; color: var(--quiet); font-family: ui-monospace, monospace; font-size: .67rem; letter-spacing: .06em; text-transform: uppercase; }
+    .project-card h3 { margin: 0 0 .8rem; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 580; letter-spacing: -.06em; line-height: 1; }
+    .project-card > p { margin: 0 0 1.2rem; color: var(--muted); font-size: .98rem; line-height: 1.55; }
+    .project-features { margin: 0 0 1.25rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: auto; padding-top: .8rem; }
+    .project-links a { display: inline-flex; min-height: 2.8rem; align-items: center; font-size: .84rem; font-weight: 650; text-underline-offset: .25rem; }
+    .project-links a:hover { text-decoration-thickness: 2px; }
     .experience { background: var(--paper); }
     .current-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); margin-bottom: clamp(4rem, 8vw, 7rem); }
     .role { padding: 1.4rem; border: 1px solid var(--rule); border-radius: .6rem; }
@@ -168,9 +172,11 @@
       .nav-links a:last-child { border: 0; }
       .nav-links .nav-github { padding-left: 0; border-left: 0; }
       .hero { min-height: auto; padding-top: 1.6rem; padding-bottom: 3.5rem; }
-      .hero-art { min-height: 16rem; }
-      .cube-control, .cube-stage { min-height: 16rem; height: 16rem; }
-      .cube-stage::before { width: 13rem; }
+      .hero-art { min-height: 20rem; }
+      .orbit-control { height: 20rem; }
+      .orbit-sphere { --sphere-size: clamp(8.5rem, 38vw, 11rem); }
+      .orbit-path-one { width: 88%; height: 64%; }
+      .orbit-path-two { width: 84%; height: 70%; }
       .hero-bottom { gap: 1rem; }
       h1 { max-width: 13ch; font-size: clamp(3.1rem, 12vw, 5rem); }
       .hero-copy { max-width: 32rem; }
@@ -178,9 +184,8 @@
       .build-fact strong { font-size: clamp(.9rem, 4vw, 1.25rem); }
       .build-fact span { font-size: .68rem; }
       .section-head h2 { max-width: 15ch; }
-      .work-list, .plugin-pair, .current-grid, .stack-grid { grid-template-columns: 1fr; }
-      .work-item { gap: .8rem; }
-      .plugin-case { min-height: 10rem; }
+      .capability-grid, .project-grid, .current-grid, .stack-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 0; }
       .past-head { display: block; }
       .past-head p { margin-top: .4rem; }
       .past-row { grid-template-columns: 1fr; gap: .45rem; }
@@ -191,7 +196,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; }
-      .cube-spinner { --cube-duration: 36s; }
     }
   </style>
 </head>
@@ -202,7 +206,7 @@
       <a class="brand" href="#top" aria-label="Luca home"><span class="brand-mark">L</span><span class="brand-name">Luca</span></a>
       <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation">☰</button>
       <nav class="nav-links" id="links" aria-label="Primary navigation">
-        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a class="nav-github" href="https://github.com/lucastieglbauer123-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#capabilities">What I do</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a class="nav-github" href="https://github.com/lucastieglbauer123-dev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -210,17 +214,21 @@
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-art">
-        <button class="cube-control" id="cube-control" type="button" aria-label="Drag to rotate the cube; click to speed it up">
-          <span class="cube-stage" aria-hidden="true">
-            <span class="cube-spinner" id="cube-spinner">
-              <span class="cube" id="cube">
-                <span class="cube-face cube-front"></span>
-                <span class="cube-face cube-back"></span>
-                <span class="cube-face cube-right"></span>
-                <span class="cube-face cube-left"></span>
-                <span class="cube-face cube-top"></span>
-                <span class="cube-face cube-bottom"></span>
-              </span>
+        <button class="orbit-control" id="orbit-control" type="button" aria-label="Drag to spin the sphere and cubes; click to speed up their orbits">
+          <span class="orbit-stage" id="orbit-stage" aria-hidden="true">
+            <span class="orbit-scene" id="orbit-scene">
+              <span class="orbit-path orbit-path-one"></span>
+              <span class="orbit-path orbit-path-two"></span>
+              <span class="orbit-path orbit-path-three"></span>
+              <span class="orbit-shadow"></span>
+              <span class="orbit-sphere" id="orbit-sphere"></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:3rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:2.2rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:2.6rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:1.8rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:3.2rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:2rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
+              <span class="orbit-cube" data-orbit-cube style="--cube-size:2.5rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
             </span>
           </span>
         </button>
@@ -243,43 +251,73 @@
       </div>
     </section>
 
+    <section class="section capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="capabilities-title">What I build</h2>
+        </div>
+        <div class="capability-grid">
+          <article class="capability">
+            <p class="capability-type">Java / Paper</p>
+            <h3>Server plugins</h3>
+            <ul><li>Economies, markets, shops and player trading</li><li>LifeSteal, ranked queues, duels and origins</li><li>Claims, homes, permissions and server utilities</li></ul>
+          </article>
+          <article class="capability">
+            <p class="capability-type">Java / Fabric</p>
+            <h3>Client mods</h3>
+            <ul><li>In-game screens, menus and keybinds</li><li>GPU frame capture and local replay playback</li><li>Indexed recording files, markers and seeking</li></ul>
+          </article>
+          <article class="capability">
+            <p class="capability-type">Node.js / Discord.js</p>
+            <h3>Bots and bridges</h3>
+            <ul><li>Tickets, staff applications and moderation</li><li>Private Minecraft account verification</li><li>Signed Discord ↔ server chat and refund actions</li></ul>
+          </article>
+          <article class="capability">
+            <p class="capability-type">Rust / Electron</p>
+            <h3>Launcher software</h3>
+            <ul><li>Instance setup and modpack import flows</li><li>Local mod, resource-pack and shader management</li><li>Project discovery and Discord Rich Presence</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section work" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="work-title">Projects</h2>
         </div>
-        <div class="work-list">
-          <article class="work-item">
-            <div class="work-index">01</div>
-            <div class="work-main">
-              <p class="work-meta"><span>Rust</span><span>Desktop</span><span>In development</span></p>
-              <h3><a class="work-title-link" href="https://github.com/lucastieglbauer123-dev/Bread-client" target="_blank" rel="noopener noreferrer">Bread Client ↗</a></h3>
-              <p>A Minecraft launcher forked from the Modrinth App, written in Rust.</p>
-              <div class="work-links">
-                <a href="https://github.com/lucastieglbauer123-dev/Bread-client" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-                <a href="https://lucastieglbauer123-dev.github.io/Bread-client/" target="_blank" rel="noopener noreferrer">Project site ↗</a>
-              </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <p class="project-meta"><span>Rust</span><span>Desktop launcher</span><span>In development</span></p>
+            <h3>Bread Client</h3>
+            <p>A Minecraft launcher project. Current work covers profiles, local content, modpack imports, project discovery, and Discord Rich Presence.</p>
+            <ul class="project-features"><li>Create, import and configure game instances</li><li>Manage local mods, resource packs and shaders</li><li>Search projects and install versions or modpacks</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/lucastieglbauer123-dev/Bread-client" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+              <a href="https://lucastieglbauer123-dev.github.io/Bread-client/" target="_blank" rel="noopener noreferrer">Project site ↗</a>
             </div>
           </article>
-          <article class="work-item">
-            <div class="work-index">02</div>
-            <div class="work-main">
-              <p class="work-meta"><span>Java</span><span>11 standalone plugins</span></p>
-              <h3><a class="work-title-link" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">BreadSMP Plugins ↗</a></h3>
-              <div class="plugin-pair">
-                <a class="plugin-case" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadsteal" target="_blank" rel="noopener noreferrer">
-                  <h4>BreadSteal</h4>
-                  <p>LifeSteal with heart fragments, gifting, and revives.</p>
-                  <span>Docs and source ↗</span>
-                </a>
-                <a class="plugin-case" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadmoney" target="_blank" rel="noopener noreferrer">
-                  <h4>BreadMoney</h4>
-                  <p>An in-game economy with payments and signed cash notes.</p>
-                  <span>Docs and source ↗</span>
-                </a>
-              </div>
-              <div class="work-links"><a href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">All 11 plugins ↗</a></div>
+          <article class="project-card">
+            <p class="project-meta"><span>Java</span><span>Paper</span><span>11 plugins</span></p>
+            <h3>BreadSMP plugins</h3>
+            <p>Eleven standalone plugins for gameplay and server operations.</p>
+            <ul class="project-features"><li>LifeSteal, ranked ELO, duels, claims and origins</li><li>Economy, markets, orders, homes, trades and warps</li><li>Account verification, server status and signed chat bridge</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">All 11 plugins ↗</a>
+              <a href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadsteal" target="_blank" rel="noopener noreferrer">BreadSteal docs ↗</a>
             </div>
+          </article>
+          <article class="project-card">
+            <p class="project-meta"><span>Java</span><span>Fabric 1.21.1</span><span>Client mod</span></p>
+            <h3>Bread Replay</h3>
+            <p>A local screen recorder and replay library for Minecraft. It captures 640×360 video at 10 frames per second.</p>
+            <ul class="project-features"><li>F9 records; F10 adds markers; F8 opens the library</li><li>GPU frame scaling and a bounded background writer</li><li>Seek, jump to markers, and play at 0.5× to 4× speed</li></ul>
+          </article>
+          <article class="project-card">
+            <p class="project-meta"><span>Node.js</span><span>Discord.js</span><span>Paper bridge</span></p>
+            <h3>Discord bots</h3>
+            <p>Bots and dashboards for BreadSMP and other Minecraft communities.</p>
+            <ul class="project-features"><li>Tickets, staff applications, reports and moderation</li><li>Private account verification and signed server chat</li><li>Giveaways, server status, audit logs and refund review</li></ul>
           </article>
         </div>
       </div>
@@ -295,13 +333,13 @@
             <p class="role-state">Current / BreadSMP</p>
             <h3>Owner &amp; operator</h3>
             <p class="role-title">Paper server</p>
-            <p>Server setup, plugin development, permissions, and day-to-day operations.</p>
+        <p>Build the Java plugin suite, manage Paper configuration and permissions, and handle hosting and staff operations.</p>
           </article>
           <article class="role">
             <p class="role-state">Current / ValenMC</p>
             <h3>Senior moderator</h3>
             <p class="role-title">Minecraft community</p>
-            <p>Player reports, moderation, and staff rules.</p>
+        <p>Review player reports, handle staff cases, and enforce server rules.</p>
           </article>
         </div>
         <div class="past-head">
@@ -366,64 +404,254 @@
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeMenu();
     });
-    const cube = document.getElementById("cube");
-    const cubeSpinner = document.getElementById("cube-spinner");
-    const cubeControl = document.getElementById("cube-control");
-    let cubeDuration = Number.parseFloat(window.getComputedStyle(cubeSpinner).animationDuration) || 22;
-    let cubeRotationX = -18;
-    let cubeRotationY = 25;
+    const orbitControl = document.getElementById("orbit-control");
+    const orbitStage = document.getElementById("orbit-stage");
+    const orbitScene = document.getElementById("orbit-scene");
+    const orbitSphere = document.getElementById("orbit-sphere");
+    const cubeElements = [...document.querySelectorAll("[data-orbit-cube]")];
+    const orbitSpecs = [
+      { phase: -.25, tilt: .28, radius: .94, speed: .94, mass: 1.25, spin: [1.0, 1.4, .7] },
+      { phase: .72, tilt: -.62, radius: 1.08, speed: 1.08, mass: .8, spin: [-1.7, .8, 1.2] },
+      { phase: 1.58, tilt: .86, radius: 1.16, speed: .9, mass: 1.1, spin: [.7, -1.4, .9] },
+      { phase: 2.37, tilt: -.34, radius: 1.02, speed: 1.13, mass: .7, spin: [1.6, 1.1, -1.2] },
+      { phase: 3.31, tilt: .53, radius: 1.13, speed: .98, mass: 1.4, spin: [-.8, 1.8, .6] },
+      { phase: 4.35, tilt: -1.02, radius: .98, speed: 1.16, mass: .75, spin: [1.2, -.7, 1.7] },
+      { phase: 5.28, tilt: .1, radius: 1.06, speed: .87, mass: 1.0, spin: [-1.4, -1.1, .8] },
+    ];
+    const bodies = cubeElements.map((element, index) => ({
+      element,
+      model: element.firstElementChild,
+      size: element.getBoundingClientRect().width,
+      ...orbitSpecs[index],
+      x: 0, y: 0, z: 0,
+      vx: 0, vy: 0, vz: 0,
+      rx: index * 29, ry: index * 47, rz: index * 17,
+    }));
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let orbitSpeed = reducedMotion ? .45 : 1;
+    let gravity = 180000;
+    let sphereRadius = 90;
+    let orbitLimit = 210;
+    let sceneRotationX = -12;
+    let sceneRotationY = -12;
     let dragPointerId = null;
     let dragOriginX = 0;
     let dragOriginY = 0;
-    let dragRotationX = cubeRotationX;
-    let dragRotationY = cubeRotationY;
+    let dragStartX = sceneRotationX;
+    let dragStartY = sceneRotationY;
     let dragMoved = false;
     let suppressSpeedClick = false;
+    let lastFrame = 0;
+    let sphereSpinX = 0;
+    let sphereSpinY = 0;
 
-    cubeControl.addEventListener("pointerdown", event => {
+    function resetOrbit() {
+      const width = orbitStage.clientWidth;
+      const height = orbitStage.clientHeight;
+      const smallSide = Math.min(width, height);
+      sphereRadius = orbitSphere.offsetWidth / 2;
+      const largestCube = Math.max(...bodies.map(body => body.size / 2));
+      orbitLimit = smallSide * .46;
+      const orbitRadius = Math.min(orbitLimit - largestCube - 6, sphereRadius + largestCube + smallSide * .09);
+      bodies.forEach(body => {
+        const radius = Math.min(orbitRadius * body.radius, orbitLimit - body.size * .55);
+        const c = Math.cos(body.phase);
+        const s = Math.sin(body.phase);
+        const ci = Math.cos(body.tilt);
+        const si = Math.sin(body.tilt);
+        body.x = radius * c;
+        body.y = radius * s * ci;
+        body.z = radius * s * si;
+        const circularSpeed = Math.sqrt(gravity / radius) * body.speed;
+        body.vx = -s * circularSpeed;
+        body.vy = c * ci * circularSpeed;
+        body.vz = c * si * circularSpeed;
+        paintBody(body);
+      });
+    }
+
+    function paintBody(body) {
+      body.element.style.transform = `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, ${body.z.toFixed(1)}px)`;
+      body.model.style.transform = `rotateX(${body.rx.toFixed(1)}deg) rotateY(${body.ry.toFixed(1)}deg) rotateZ(${body.rz.toFixed(1)}deg)`;
+    }
+
+    function advanceBodies(dt) {
+      const accelerations = bodies.map(body => {
+        const distanceSquared = body.x * body.x + body.y * body.y + body.z * body.z + 900;
+        const scale = -gravity / (distanceSquared * Math.sqrt(distanceSquared));
+        return { x: body.x * scale, y: body.y * scale, z: body.z * scale };
+      });
+
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i];
+          const b = bodies[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dz = b.z - a.z;
+          const distanceSquared = dx * dx + dy * dy + dz * dz + 1600;
+          const scale = 850 * b.mass / (distanceSquared * Math.sqrt(distanceSquared));
+          const otherScale = 850 * a.mass / (distanceSquared * Math.sqrt(distanceSquared));
+          accelerations[i].x += dx * scale;
+          accelerations[i].y += dy * scale;
+          accelerations[i].z += dz * scale;
+          accelerations[j].x -= dx * otherScale;
+          accelerations[j].y -= dy * otherScale;
+          accelerations[j].z -= dz * otherScale;
+        }
+      }
+
+      bodies.forEach((body, index) => {
+        const acceleration = accelerations[index];
+        body.vx += acceleration.x * dt;
+        body.vy += acceleration.y * dt;
+        body.vz += acceleration.z * dt;
+        body.x += body.vx * dt;
+        body.y += body.vy * dt;
+        body.z += body.vz * dt;
+
+        let distance = Math.hypot(body.x, body.y, body.z) || 1;
+        const innerLimit = sphereRadius + body.size * .55;
+        if (distance < innerLimit) {
+          const nx = body.x / distance;
+          const ny = body.y / distance;
+          const nz = body.z / distance;
+          body.x = nx * innerLimit;
+          body.y = ny * innerLimit;
+          body.z = nz * innerLimit;
+          const towardSphere = body.vx * nx + body.vy * ny + body.vz * nz;
+          if (towardSphere < 0) {
+            body.vx -= 1.82 * towardSphere * nx;
+            body.vy -= 1.82 * towardSphere * ny;
+            body.vz -= 1.82 * towardSphere * nz;
+          }
+        }
+
+        distance = Math.hypot(body.x, body.y, body.z) || 1;
+        const outerLimit = orbitLimit - body.size * .55;
+        if (distance > outerLimit) {
+          const nx = body.x / distance;
+          const ny = body.y / distance;
+          const nz = body.z / distance;
+          body.x = nx * outerLimit;
+          body.y = ny * outerLimit;
+          body.z = nz * outerLimit;
+          const outward = body.vx * nx + body.vy * ny + body.vz * nz;
+          if (outward > 0) {
+            body.vx -= 1.8 * outward * nx;
+            body.vy -= 1.8 * outward * ny;
+            body.vz -= 1.8 * outward * nz;
+          }
+        }
+      });
+
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i];
+          const b = bodies[j];
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          let dz = b.z - a.z;
+          const distance = Math.hypot(dx, dy, dz) || 1;
+          const minimumDistance = (a.size + b.size) * .38;
+          if (distance >= minimumDistance) continue;
+          dx /= distance; dy /= distance; dz /= distance;
+          const overlap = minimumDistance - distance;
+          const totalMass = a.mass + b.mass;
+          a.x -= dx * overlap * b.mass / totalMass;
+          a.y -= dy * overlap * b.mass / totalMass;
+          a.z -= dz * overlap * b.mass / totalMass;
+          b.x += dx * overlap * a.mass / totalMass;
+          b.y += dy * overlap * a.mass / totalMass;
+          b.z += dz * overlap * a.mass / totalMass;
+          const closingSpeed = (b.vx - a.vx) * dx + (b.vy - a.vy) * dy + (b.vz - a.vz) * dz;
+          if (closingSpeed < 0) {
+            const impulse = -(1 + .78) * closingSpeed / (1 / a.mass + 1 / b.mass);
+            a.vx -= impulse * dx / a.mass;
+            a.vy -= impulse * dy / a.mass;
+            a.vz -= impulse * dz / a.mass;
+            b.vx += impulse * dx / b.mass;
+            b.vy += impulse * dy / b.mass;
+            b.vz += impulse * dz / b.mass;
+          }
+        }
+      }
+    }
+
+    function drawOrbit(now) {
+      if (!document.hidden && lastFrame) {
+        const frameTime = Math.min((now - lastFrame) / 1000, .04);
+        const elapsed = frameTime * orbitSpeed;
+        const steps = Math.max(1, Math.ceil(elapsed / .012));
+        const dt = elapsed / steps;
+        for (let step = 0; step < steps; step++) advanceBodies(dt);
+        bodies.forEach(body => {
+          body.rx += body.spin[0] * dt * 35;
+          body.ry += body.spin[1] * dt * 35;
+          body.rz += body.spin[2] * dt * 35;
+          paintBody(body);
+        });
+        sphereSpinX += .3 * dt;
+        sphereSpinY += .55 * dt;
+        orbitSphere.style.transform = `rotateX(${sphereSpinX}deg) rotateY(${sphereSpinY}deg)`;
+      }
+      lastFrame = now;
+      requestAnimationFrame(drawOrbit);
+    }
+
+    function updateSceneRotation() {
+      orbitScene.style.transform = `rotateX(${sceneRotationX}deg) rotateY(${sceneRotationY}deg)`;
+    }
+
+    orbitControl.addEventListener("pointerdown", event => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
       dragPointerId = event.pointerId;
       dragOriginX = event.clientX;
       dragOriginY = event.clientY;
-      dragRotationX = cubeRotationX;
-      dragRotationY = cubeRotationY;
+      dragStartX = sceneRotationX;
+      dragStartY = sceneRotationY;
       dragMoved = false;
-      cubeControl.classList.add("is-dragging");
-      cubeControl.setPointerCapture(event.pointerId);
+      orbitControl.classList.add("is-dragging");
+      orbitControl.setPointerCapture(event.pointerId);
     });
 
-    cubeControl.addEventListener("pointermove", event => {
+    orbitControl.addEventListener("pointermove", event => {
       if (event.pointerId !== dragPointerId) return;
       const deltaX = event.clientX - dragOriginX;
       const deltaY = event.clientY - dragOriginY;
       if (!dragMoved && Math.hypot(deltaX, deltaY) < 4) return;
       dragMoved = true;
-      cubeRotationX = dragRotationX - deltaY * 1.2;
-      cubeRotationY = dragRotationY + deltaX * 1.2;
-      cube.style.transform = `rotateX(${cubeRotationX}deg) rotateY(${cubeRotationY}deg)`;
+      sceneRotationX = dragStartX - deltaY * 1.15;
+      sceneRotationY = dragStartY + deltaX * 1.15;
+      updateSceneRotation();
     });
 
-    const endCubeDrag = event => {
+    const endSceneDrag = event => {
       if (event.pointerId !== dragPointerId) return;
-      cubeControl.classList.remove("is-dragging");
+      orbitControl.classList.remove("is-dragging");
       dragPointerId = null;
       if (dragMoved) {
         suppressSpeedClick = true;
         window.setTimeout(() => { suppressSpeedClick = false; }, 0);
       }
     };
-    cubeControl.addEventListener("pointerup", endCubeDrag);
-    cubeControl.addEventListener("pointercancel", endCubeDrag);
-
-    cubeControl.addEventListener("click", () => {
+    orbitControl.addEventListener("pointerup", endSceneDrag);
+    orbitControl.addEventListener("pointercancel", endSceneDrag);
+    orbitControl.addEventListener("lostpointercapture", endSceneDrag);
+    orbitControl.addEventListener("click", () => {
       if (suppressSpeedClick) {
         suppressSpeedClick = false;
         return;
       }
-      cubeDuration = Math.max(1.8, cubeDuration * .72);
-      cubeSpinner.style.animationDuration = `${cubeDuration.toFixed(1)}s`;
-      cubeControl.setAttribute("aria-label", `Drag to rotate the cube. Automatic rotation now takes ${cubeDuration.toFixed(1)} seconds per turn.`);
+      orbitSpeed = Math.min(4.5, orbitSpeed * 1.35);
+      orbitControl.setAttribute("aria-label", `Drag to rotate the sphere and cubes. Orbit speed ${orbitSpeed.toFixed(1)} times.`);
     });
+
+    resetOrbit();
+    if ("ResizeObserver" in window) new ResizeObserver(resetOrbit).observe(orbitStage);
+    else window.addEventListener("resize", resetOrbit, { passive: true });
+    requestAnimationFrame(drawOrbit);
   </script>
 </body>
 </html>
