@@ -70,28 +70,11 @@
       padding-bottom: clamp(2.5rem, 6vh, 5rem);
     }
     .hero-art { display: grid; place-items: center; min-height: 24rem; padding: .5rem 0 1.5rem; }
-    .orbit-control { display: grid; width: min(100%, 52rem); height: clamp(24rem, 38vw, 31rem); place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .orbit-control { position: relative; display: block; width: min(100%, 64rem); height: clamp(26rem, 40vw, 33rem); padding: 0; border: 0; background: transparent; color: var(--ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
     .orbit-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
     .orbit-control.is-dragging { cursor: grabbing; }
-    .orbit-stage { position: relative; width: 100%; height: 100%; overflow: visible; perspective: 1050px; }
-    .orbit-scene { position: absolute; inset: 0; transform: rotateX(-12deg) rotateY(-12deg); transform-style: preserve-3d; will-change: transform; }
-    .orbit-path { position: absolute; top: 50%; left: 50%; border: 1px solid #1112; border-radius: 50%; pointer-events: none; }
-    .orbit-path-one { width: 76%; height: 58%; transform: translate(-50%, -50%) rotateX(67deg) rotateZ(-12deg); }
-    .orbit-path-two { width: 71%; height: 65%; transform: translate(-50%, -50%) rotateY(62deg) rotateZ(31deg); opacity: .72; }
-    .orbit-path-three { width: 84%; height: 47%; transform: translate(-50%, -50%) rotateX(74deg) rotateY(-53deg); opacity: .55; }
-    .orbit-shadow { position: absolute; top: 62%; left: 50%; width: 14rem; height: 2rem; border-radius: 50%; background: #000; opacity: .1; filter: blur(22px); transform: translateX(-50%) translateZ(-75px); }
-    .orbit-sphere { --sphere-size: clamp(10rem, 20vw, 14rem); position: absolute; top: 50%; left: 50%; width: var(--sphere-size); height: var(--sphere-size); margin: calc(var(--sphere-size) / -2); overflow: hidden; border: 1px solid #1118; border-radius: 50%; background: radial-gradient(circle at 31% 24%, #fff 0 4%, #f2f2ef 12%, #cdcdca 34%, #858581 68%, #282827 100%); box-shadow: inset -16px -13px 26px #0005, inset 7px 6px 18px #fff9, 0 22px 34px #0002; transform-style: preserve-3d; will-change: transform; }
-    .orbit-sphere::before { position: absolute; inset: -1px 0; border: 1px solid #1114; border-radius: 50%; background: linear-gradient(90deg, transparent 48%, #1112 50%, transparent 52%); content: ""; transform: scaleX(.42) rotate(18deg); }
-    .orbit-sphere::after { position: absolute; inset: 23% -2%; border: 1px solid #1114; border-radius: 50%; content: ""; transform: rotate(-17deg); }
-    .orbit-cube { --cube-size: 2.4rem; position: absolute; top: 50%; left: 50%; width: var(--cube-size); height: var(--cube-size); margin: calc(var(--cube-size) / -2); transform-style: preserve-3d; will-change: transform; }
-    .voxel { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
-    .voxel-face { position: absolute; inset: 0; border: 1px solid #181817; backface-visibility: visible; }
-    .voxel-front { background: #f8f8f6; transform: translateZ(calc(var(--cube-size) / 2)); }
-    .voxel-back { background: #bcbcb8; transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
-    .voxel-right { background: #999995; transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
-    .voxel-left { background: #e6e6e2; transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
-    .voxel-top { background: #fff; transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
-    .voxel-bottom { background: #777773; transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+    .orbit-control::before { position: absolute; top: 78%; left: 50%; width: min(50%, 24rem); height: 2.4rem; border-radius: 50%; background: radial-gradient(ellipse, #1113, transparent 72%); content: ""; filter: blur(14px); transform: translateX(-50%); pointer-events: none; }
+    .orbit-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
     .hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
@@ -172,11 +155,8 @@
       .nav-links a:last-child { border: 0; }
       .nav-links .nav-github { padding-left: 0; border-left: 0; }
       .hero { min-height: auto; padding-top: 1.6rem; padding-bottom: 3.5rem; }
-      .hero-art { min-height: 20rem; }
-      .orbit-control { height: 20rem; }
-      .orbit-sphere { --sphere-size: clamp(8.5rem, 38vw, 11rem); }
-      .orbit-path-one { width: 88%; height: 64%; }
-      .orbit-path-two { width: 84%; height: 70%; }
+      .hero-art { min-height: 24rem; }
+      .orbit-control { height: 24rem; }
       .hero-bottom { gap: 1rem; }
       h1 { max-width: 13ch; font-size: clamp(3.1rem, 12vw, 5rem); }
       .hero-copy { max-width: 32rem; }
@@ -215,22 +195,7 @@
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-art">
         <button class="orbit-control" id="orbit-control" type="button" aria-label="Drag to spin the sphere and cubes; click to speed up their orbits">
-          <span class="orbit-stage" id="orbit-stage" aria-hidden="true">
-            <span class="orbit-scene" id="orbit-scene">
-              <span class="orbit-path orbit-path-one"></span>
-              <span class="orbit-path orbit-path-two"></span>
-              <span class="orbit-path orbit-path-three"></span>
-              <span class="orbit-shadow"></span>
-              <span class="orbit-sphere" id="orbit-sphere"></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:3rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:2.2rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:2.6rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:1.8rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:3.2rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:2rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-              <span class="orbit-cube" data-orbit-cube style="--cube-size:2.5rem"><span class="voxel"><span class="voxel-face voxel-front"></span><span class="voxel-face voxel-back"></span><span class="voxel-face voxel-right"></span><span class="voxel-face voxel-left"></span><span class="voxel-face voxel-top"></span><span class="voxel-face voxel-bottom"></span></span></span>
-            </span>
-          </span>
+          <canvas class="orbit-canvas" id="orbit-canvas" aria-hidden="true"></canvas>
         </button>
       </div>
       <div class="hero-bottom">
@@ -405,24 +370,20 @@
       if (event.key === "Escape") closeMenu();
     });
     const orbitControl = document.getElementById("orbit-control");
-    const orbitStage = document.getElementById("orbit-stage");
-    const orbitScene = document.getElementById("orbit-scene");
-    const orbitSphere = document.getElementById("orbit-sphere");
-    const cubeElements = [...document.querySelectorAll("[data-orbit-cube]")];
+    const orbitCanvas = document.getElementById("orbit-canvas");
+    const gl = orbitCanvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false });
     const orbitSpecs = [
-      { phase: -.25, tilt: .28, radius: .94, speed: .94, mass: 1.25, spin: [1.0, 1.4, .7] },
-      { phase: .72, tilt: -.62, radius: 1.08, speed: 1.08, mass: .8, spin: [-1.7, .8, 1.2] },
-      { phase: 1.58, tilt: .86, radius: 1.16, speed: .9, mass: 1.1, spin: [.7, -1.4, .9] },
-      { phase: 2.37, tilt: -.34, radius: 1.02, speed: 1.13, mass: .7, spin: [1.6, 1.1, -1.2] },
-      { phase: 3.31, tilt: .53, radius: 1.13, speed: .98, mass: 1.4, spin: [-.8, 1.8, .6] },
-      { phase: 4.35, tilt: -1.02, radius: .98, speed: 1.16, mass: .75, spin: [1.2, -.7, 1.7] },
-      { phase: 5.28, tilt: .1, radius: 1.06, speed: .87, mass: 1.0, spin: [-1.4, -1.1, .8] },
+      { phase: -.25, tilt: .28, radius: .98, speed: .94, mass: 1.25, size: 52, spin: [1.0, 1.4, .7] },
+      { phase: .72, tilt: -.62, radius: 1.08, speed: 1.08, mass: .8, size: 38, spin: [-1.7, .8, 1.2] },
+      { phase: 1.58, tilt: .86, radius: 1.16, speed: .9, mass: 1.1, size: 44, spin: [.7, -1.4, .9] },
+      { phase: 2.37, tilt: -.34, radius: 1.02, speed: 1.13, mass: .7, size: 32, spin: [1.6, 1.1, -1.2] },
+      { phase: 3.31, tilt: .53, radius: 1.13, speed: .98, mass: 1.4, size: 56, spin: [-.8, 1.8, .6] },
+      { phase: 4.35, tilt: -1.02, radius: .98, speed: 1.16, mass: .75, size: 36, spin: [1.2, -.7, 1.7] },
+      { phase: 5.28, tilt: .1, radius: 1.06, speed: .87, mass: 1.0, size: 43, spin: [-1.4, -1.1, .8] },
     ];
-    const bodies = cubeElements.map((element, index) => ({
-      element,
-      model: element.firstElementChild,
-      size: element.getBoundingClientRect().width,
-      ...orbitSpecs[index],
+    const bodies = orbitSpecs.map((spec, index) => ({
+      ...spec,
+      baseSize: spec.size,
       x: 0, y: 0, z: 0,
       vx: 0, vy: 0, vz: 0,
       rx: index * 29, ry: index * 47, rz: index * 17,
@@ -433,8 +394,11 @@
     let gravity = 180000;
     let sphereRadius = 90;
     let orbitLimit = 210;
-    let sceneRotationX = -12;
-    let sceneRotationY = -12;
+    let orbitRadius = 150;
+    let cameraDistance = 600;
+    let viewProjection = null;
+    let sceneRotationX = -14;
+    let sceneRotationY = -18;
     let dragPointerId = null;
     let dragOriginX = 0;
     let dragOriginY = 0;
@@ -446,16 +410,269 @@
     let sphereSpinX = 0;
     let sphereSpinY = 0;
 
+    function identityMatrix() {
+      return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    }
+
+    function multiplyMatrices(a, b) {
+      const result = new Float32Array(16);
+      for (let column = 0; column < 4; column++) {
+        for (let row = 0; row < 4; row++) {
+          result[column * 4 + row] =
+            a[row] * b[column * 4] +
+            a[4 + row] * b[column * 4 + 1] +
+            a[8 + row] * b[column * 4 + 2] +
+            a[12 + row] * b[column * 4 + 3];
+        }
+      }
+      return result;
+    }
+
+    function translationMatrix(x, y, z) {
+      const matrix = identityMatrix();
+      matrix[12] = x;
+      matrix[13] = y;
+      matrix[14] = z;
+      return matrix;
+    }
+
+    function rotationXMatrix(angle) {
+      const c = Math.cos(angle), s = Math.sin(angle);
+      return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]);
+    }
+
+    function rotationYMatrix(angle) {
+      const c = Math.cos(angle), s = Math.sin(angle);
+      return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]);
+    }
+
+    function rotationZMatrix(angle) {
+      const c = Math.cos(angle), s = Math.sin(angle);
+      return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    }
+
+    function scaleMatrix(scale) {
+      return new Float32Array([scale, 0, 0, 0, 0, scale, 0, 0, 0, 0, scale, 0, 0, 0, 0, 1]);
+    }
+
+    function modelMatrix(x, y, z, rx, ry, rz, scale) {
+      let matrix = translationMatrix(x, y, z);
+      matrix = multiplyMatrices(matrix, rotationXMatrix(rx * Math.PI / 180));
+      matrix = multiplyMatrices(matrix, rotationYMatrix(ry * Math.PI / 180));
+      matrix = multiplyMatrices(matrix, rotationZMatrix(rz * Math.PI / 180));
+      return multiplyMatrices(matrix, scaleMatrix(scale));
+    }
+
+    function perspectiveMatrix(fieldOfView, aspect, near, far) {
+      const f = 1 / Math.tan(fieldOfView / 2);
+      const range = 1 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * range, -1,
+        0, 0, 2 * far * near * range, 0,
+      ]);
+    }
+
+    function sphereGeometry(rows = 64, columns = 96) {
+      const vertices = [];
+      const indices = [];
+      for (let row = 0; row <= rows; row++) {
+        const latitude = row / rows * Math.PI;
+        for (let column = 0; column <= columns; column++) {
+          const longitude = column / columns * Math.PI * 2;
+          const x = Math.sin(latitude) * Math.cos(longitude);
+          const y = Math.cos(latitude);
+          const z = Math.sin(latitude) * Math.sin(longitude);
+          vertices.push(x, y, z, x, y, z, .83, .83, .81);
+        }
+      }
+      for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
+          const top = row * (columns + 1) + column;
+          const bottom = top + columns + 1;
+          indices.push(top, top + 1, bottom, top + 1, bottom + 1, bottom);
+        }
+      }
+      return { vertices, indices };
+    }
+
+    function cubeGeometry() {
+      const vertices = [];
+      const indices = [];
+      const faces = [
+        { normal: [0, 0, 1], color: [.93, .93, .91], corners: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
+        { normal: [0, 0, -1], color: [.48, .48, .46], corners: [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]] },
+        { normal: [1, 0, 0], color: [.72, .72, .70], corners: [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]] },
+        { normal: [-1, 0, 0], color: [.83, .83, .81], corners: [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]] },
+        { normal: [0, 1, 0], color: [.98, .98, .96], corners: [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]] },
+        { normal: [0, -1, 0], color: [.34, .34, .32], corners: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]] },
+      ];
+      for (const face of faces) {
+        const start = vertices.length / 9;
+        for (const point of face.corners) vertices.push(...point, ...face.normal, ...face.color);
+        indices.push(start, start + 1, start + 2, start, start + 2, start + 3);
+      }
+      return { vertices, indices };
+    }
+
+    function torusGeometry(segments = 144, sides = 10) {
+      const vertices = [];
+      const indices = [];
+      for (let segment = 0; segment <= segments; segment++) {
+        const around = segment / segments * Math.PI * 2;
+        for (let side = 0; side <= sides; side++) {
+          const tube = side / sides * Math.PI * 2;
+          const cosine = Math.cos(tube), sine = Math.sin(tube);
+          const x = (1 + .006 * cosine) * Math.cos(around);
+          const y = (1 + .006 * cosine) * Math.sin(around);
+          const z = .006 * sine;
+          vertices.push(x, y, z, cosine * Math.cos(around), cosine * Math.sin(around), sine, .58, .58, .56);
+        }
+      }
+      for (let segment = 0; segment < segments; segment++) {
+        for (let side = 0; side < sides; side++) {
+          const a = segment * (sides + 1) + side;
+          const b = a + sides + 1;
+          indices.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      return { vertices, indices };
+    }
+
+    const vertexShaderSource = `
+      attribute vec3 a_position;
+      attribute vec3 a_normal;
+      attribute vec3 a_color;
+      uniform mat4 u_mvp;
+      uniform mat4 u_model;
+      varying vec3 v_normal;
+      varying vec3 v_world;
+      varying vec3 v_color;
+      void main() {
+        vec4 world = u_model * vec4(a_position, 1.0);
+        v_world = world.xyz;
+        v_normal = normalize((u_model * vec4(a_normal, 0.0)).xyz);
+        v_color = a_color;
+        gl_Position = u_mvp * vec4(a_position, 1.0);
+      }
+    `;
+
+    const fragmentShaderSource = `
+      precision mediump float;
+      uniform vec3 u_key_light;
+      uniform vec3 u_fill_light;
+      uniform vec3 u_camera;
+      uniform float u_surface;
+      uniform float u_opacity;
+      varying vec3 v_normal;
+      varying vec3 v_world;
+      varying vec3 v_color;
+      void main() {
+        vec3 normal = normalize(v_normal);
+        vec3 view_direction = normalize(u_camera - v_world);
+        vec3 key_direction = normalize(u_key_light - v_world);
+        vec3 fill_direction = normalize(u_fill_light - v_world);
+        float diffuse = max(dot(normal, key_direction), 0.0);
+        float fill = max(dot(normal, fill_direction), 0.0);
+        vec3 half_vector = normalize(key_direction + view_direction);
+        float specular = pow(max(dot(normal, half_vector), 0.0), u_surface < 0.5 ? 48.0 : 22.0);
+        float rim = pow(1.0 - max(dot(normal, view_direction), 0.0), 2.4);
+        vec3 color = v_color * (0.27 + diffuse * 0.70 + fill * 0.34) + vec3(specular * 0.42 + rim * 0.20);
+        if (u_surface > 1.5) {
+          color *= 0.82;
+        }
+        gl_FragColor = vec4(clamp(color, 0.0, 1.0), u_opacity);
+      }
+    `;
+
+    function compileShader(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const message = gl.getShaderInfoLog(shader);
+        gl.deleteShader(shader);
+        throw new Error(message || "Could not compile the 3D scene shader.");
+      }
+      return shader;
+    }
+
+    function createMesh(geometry) {
+      const vertexBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(geometry.vertices), gl.STATIC_DRAW);
+      const indexBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(geometry.indices), gl.STATIC_DRAW);
+      return { vertexBuffer, indexBuffer, indexCount: geometry.indices.length };
+    }
+
+    let shaderProgram = null;
+    let shaderLocations = null;
+    let sphereMesh = null;
+    let cubeMesh = null;
+    let ringMesh = null;
+    if (gl) {
+      const vertexShader = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+      const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+      shaderProgram = gl.createProgram();
+      gl.attachShader(shaderProgram, vertexShader);
+      gl.attachShader(shaderProgram, fragmentShader);
+      gl.linkProgram(shaderProgram);
+      if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(shaderProgram) || "Could not link the 3D scene shader.");
+      shaderLocations = {
+        position: gl.getAttribLocation(shaderProgram, "a_position"),
+        normal: gl.getAttribLocation(shaderProgram, "a_normal"),
+        color: gl.getAttribLocation(shaderProgram, "a_color"),
+        mvp: gl.getUniformLocation(shaderProgram, "u_mvp"),
+        model: gl.getUniformLocation(shaderProgram, "u_model"),
+        keyLight: gl.getUniformLocation(shaderProgram, "u_key_light"),
+        fillLight: gl.getUniformLocation(shaderProgram, "u_fill_light"),
+        camera: gl.getUniformLocation(shaderProgram, "u_camera"),
+        surface: gl.getUniformLocation(shaderProgram, "u_surface"),
+        opacity: gl.getUniformLocation(shaderProgram, "u_opacity"),
+      };
+      sphereMesh = createMesh(sphereGeometry());
+      cubeMesh = createMesh(cubeGeometry());
+      ringMesh = createMesh(torusGeometry());
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.disable(gl.CULL_FACE);
+      gl.clearColor(0, 0, 0, 0);
+    }
+
     function resetOrbit() {
-      const width = orbitStage.clientWidth;
-      const height = orbitStage.clientHeight;
+      const width = orbitControl.clientWidth;
+      const height = orbitControl.clientHeight;
+      if (!width || !height) return;
+      if (gl) {
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        orbitCanvas.width = Math.round(width * pixelRatio);
+        orbitCanvas.height = Math.round(height * pixelRatio);
+        gl.viewport(0, 0, orbitCanvas.width, orbitCanvas.height);
+      }
       const smallSide = Math.min(width, height);
-      sphereRadius = orbitSphere.offsetWidth / 2;
+      const sizeScale = Math.min(1, smallSide / 480);
+      bodies.forEach(body => { body.size = body.baseSize * sizeScale; });
+      sphereRadius = Math.min(140, smallSide * .27);
       const largestCube = Math.max(...bodies.map(body => body.size / 2));
-      orbitLimit = smallSide * .46;
-      const orbitRadius = Math.min(orbitLimit - largestCube - 6, sphereRadius + largestCube + smallSide * .09);
+      orbitLimit = smallSide * .56;
+      orbitRadius = Math.min(
+        sphereRadius + largestCube * 1.732 + smallSide * .035,
+        (orbitLimit - largestCube * 1.732) / 1.18,
+      );
+      const fieldOfView = 39 * Math.PI / 180;
+      cameraDistance = height / (2 * Math.tan(fieldOfView / 2));
+      const projection = perspectiveMatrix(fieldOfView, width / height, 1, cameraDistance + orbitLimit * 5);
+      viewProjection = multiplyMatrices(projection, translationMatrix(0, 0, -cameraDistance));
       bodies.forEach(body => {
-        const radius = Math.min(orbitRadius * body.radius, orbitLimit - body.size * .55);
+        const radius = Math.min(
+          Math.max(orbitRadius * body.radius, sphereRadius + body.size * .866 + 2),
+          orbitLimit - body.size * .866,
+        );
         const c = Math.cos(body.phase);
         const s = Math.sin(body.phase);
         const ci = Math.cos(body.tilt);
@@ -467,13 +684,45 @@
         body.vx = -s * circularSpeed;
         body.vy = c * ci * circularSpeed;
         body.vz = c * si * circularSpeed;
-        paintBody(body);
       });
+      renderOrbitScene();
     }
 
-    function paintBody(body) {
-      body.element.style.transform = `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, ${body.z.toFixed(1)}px)`;
-      body.model.style.transform = `rotateX(${body.rx.toFixed(1)}deg) rotateY(${body.ry.toFixed(1)}deg) rotateZ(${body.rz.toFixed(1)}deg)`;
+    function renderOrbitScene() {
+      if (!gl || !shaderProgram || !viewProjection) return;
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(shaderProgram);
+      const scene = multiplyMatrices(rotationXMatrix(sceneRotationX * Math.PI / 180), rotationYMatrix(sceneRotationY * Math.PI / 180));
+      gl.uniform3f(shaderLocations.keyLight, -cameraDistance * .46, cameraDistance * .58, cameraDistance * .5);
+      gl.uniform3f(shaderLocations.fillLight, cameraDistance * .48, -cameraDistance * .3, cameraDistance * .22);
+      gl.uniform3f(shaderLocations.camera, 0, 0, cameraDistance);
+
+      function drawMesh(mesh, localModel, surface, opacity) {
+        const worldModel = multiplyMatrices(scene, localModel);
+        const mvp = multiplyMatrices(viewProjection, worldModel);
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vertexBuffer);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indexBuffer);
+        const stride = 9 * Float32Array.BYTES_PER_ELEMENT;
+        gl.enableVertexAttribArray(shaderLocations.position);
+        gl.vertexAttribPointer(shaderLocations.position, 3, gl.FLOAT, false, stride, 0);
+        gl.enableVertexAttribArray(shaderLocations.normal);
+        gl.vertexAttribPointer(shaderLocations.normal, 3, gl.FLOAT, false, stride, 3 * Float32Array.BYTES_PER_ELEMENT);
+        gl.enableVertexAttribArray(shaderLocations.color);
+        gl.vertexAttribPointer(shaderLocations.color, 3, gl.FLOAT, false, stride, 6 * Float32Array.BYTES_PER_ELEMENT);
+        gl.uniformMatrix4fv(shaderLocations.mvp, false, mvp);
+        gl.uniformMatrix4fv(shaderLocations.model, false, worldModel);
+        gl.uniform1f(shaderLocations.surface, surface);
+        gl.uniform1f(shaderLocations.opacity, opacity);
+        gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
+      }
+
+      drawMesh(ringMesh, modelMatrix(0, 0, 0, 67, -7, -13, orbitRadius * 1.05), 2, .40);
+      drawMesh(ringMesh, modelMatrix(0, 0, 0, 14, 64, 26, orbitRadius * 1.13), 2, .29);
+      drawMesh(ringMesh, modelMatrix(0, 0, 0, 79, 34, -48, orbitRadius * 1.2), 2, .20);
+      drawMesh(sphereMesh, modelMatrix(0, 0, 0, sphereSpinX, sphereSpinY, 0, sphereRadius), 0, 1);
+      for (const body of bodies) {
+        drawMesh(cubeMesh, modelMatrix(body.x, body.y, body.z, body.rx, body.ry, body.rz, body.size / 2), 1, 1);
+      }
     }
 
     function advanceBodies(dt) {
@@ -512,7 +761,7 @@
         body.z += body.vz * dt;
 
         let distance = Math.hypot(body.x, body.y, body.z) || 1;
-        const innerLimit = sphereRadius + body.size * .55;
+        const innerLimit = sphereRadius + body.size * .866;
         if (distance < innerLimit) {
           const nx = body.x / distance;
           const ny = body.y / distance;
@@ -529,7 +778,7 @@
         }
 
         distance = Math.hypot(body.x, body.y, body.z) || 1;
-        const outerLimit = orbitLimit - body.size * .55;
+        const outerLimit = orbitLimit - body.size * .866;
         if (distance > outerLimit) {
           const nx = body.x / distance;
           const ny = body.y / distance;
@@ -554,7 +803,7 @@
           let dy = b.y - a.y;
           let dz = b.z - a.z;
           const distance = Math.hypot(dx, dy, dz) || 1;
-          const minimumDistance = (a.size + b.size) * .38;
+          const minimumDistance = (a.size + b.size) * .44;
           if (distance >= minimumDistance) continue;
           dx /= distance; dy /= distance; dz /= distance;
           const overlap = minimumDistance - distance;
@@ -590,18 +839,17 @@
           body.rx += body.spin[0] * dt * 35;
           body.ry += body.spin[1] * dt * 35;
           body.rz += body.spin[2] * dt * 35;
-          paintBody(body);
         });
-        sphereSpinX += .3 * dt;
-        sphereSpinY += .55 * dt;
-        orbitSphere.style.transform = `rotateX(${sphereSpinX}deg) rotateY(${sphereSpinY}deg)`;
+        sphereSpinX += .8 * dt;
+        sphereSpinY += 3.4 * dt;
+        renderOrbitScene();
       }
       lastFrame = now;
       requestAnimationFrame(drawOrbit);
     }
 
     function updateSceneRotation() {
-      orbitScene.style.transform = `rotateX(${sceneRotationX}deg) rotateY(${sceneRotationY}deg)`;
+      renderOrbitScene();
     }
 
     orbitControl.addEventListener("pointerdown", event => {
@@ -649,7 +897,7 @@
     });
 
     resetOrbit();
-    if ("ResizeObserver" in window) new ResizeObserver(resetOrbit).observe(orbitStage);
+    if ("ResizeObserver" in window) new ResizeObserver(resetOrbit).observe(orbitControl);
     else window.addEventListener("resize", resetOrbit, { passive: true });
     requestAnimationFrame(drawOrbit);
   </script>
