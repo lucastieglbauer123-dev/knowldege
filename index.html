@@ -4,19 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Luca builds Minecraft software: Paper plugins, Fabric mods, and Bread Client, a Rust launcher.">
-  <meta name="theme-color" content="#f4f4f1">
+  <meta name="theme-color" content="#ffffff">
   <title>Luca — Minecraft developer</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f4f4f1;
+      --paper: #fff;
       --white: #fff;
       --ink: #111;
       --muted: #5c5c5a;
       --quiet: #858581;
       --rule: #c9c9c4;
-      --dark: #10100f;
-      --dark-muted: #aaa;
       --max: 78rem;
       --gutter: clamp(1.25rem, 5vw, 5rem);
     }
@@ -74,7 +72,19 @@
     .hero-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; color: var(--muted); }
     .eyebrow { margin: 0; font-size: .67rem; line-height: 1.5; }
     .hero-art { display: grid; place-items: center; min-height: 18rem; padding: 1.2rem 0; }
-    .system-drawing { width: min(100%, 39rem); height: auto; overflow: visible; color: var(--ink); }
+    .cube-control { display: grid; width: min(100%, 35rem); min-height: 18rem; place-items: center; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+    .cube-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
+    .cube-stage { position: relative; display: grid; width: 100%; height: 18rem; place-items: center; perspective: 900px; }
+    .cube-stage::after { position: absolute; bottom: 1rem; width: 11rem; height: 1.2rem; border-radius: 50%; background: #000; opacity: .1; filter: blur(13px); content: ""; }
+    .cube { --cube-size: clamp(8rem, 17vw, 11rem); --cube-duration: 22s; position: relative; z-index: 1; width: var(--cube-size); height: var(--cube-size); transform-style: preserve-3d; animation: cube-turn var(--cube-duration) linear infinite; }
+    .cube-face { position: absolute; inset: 0; border: 1px solid #111; backface-visibility: visible; background-color: #f3f3f1; background-image: linear-gradient(#1112 1px, transparent 1px), linear-gradient(90deg, #1112 1px, transparent 1px); background-size: 25% 25%; }
+    .cube-front { transform: translateZ(calc(var(--cube-size) / 2)); background-color: #fff; }
+    .cube-back { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); background-color: #d9d9d5; }
+    .cube-right { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #c8c8c4; }
+    .cube-left { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #e7e7e3; }
+    .cube-top { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #fafaf8; }
+    .cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); background-color: #bdbdb9; }
+    @keyframes cube-turn { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(336deg) rotateY(360deg); } }
     .hero-bottom {
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(15rem, .75fr);
@@ -96,36 +106,27 @@
     .hero-link { display: inline-flex; min-height: 2.8rem; align-items: center; gap: .45rem; font-size: .88rem; font-weight: 650; text-underline-offset: .25rem; }
     .hero-link:hover { text-decoration-thickness: 2px; }
     .section { padding: clamp(4.5rem, 9vw, 8.5rem) 0; }
-    .section-head {
-      display: grid;
-      grid-template-columns: .75fr 1.25fr;
-      gap: 2rem;
-      align-items: start;
-      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-    }
-    .section-head h2 { max-width: 13ch; margin: 0; font-size: clamp(2.7rem, 5vw, 5.2rem); font-weight: 550; letter-spacing: -.075em; line-height: .98; }
-    .section-head .eyebrow { margin-top: .55rem; color: var(--quiet); }
-    .work { background: var(--dark); color: var(--white); }
-    .work .section-head .eyebrow { color: var(--dark-muted); }
-    .work-list { border-top: 1px solid #ffffff42; }
-    .work-item { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(2.5rem, 6vw, 5rem) 0; border-bottom: 1px solid #ffffff42; }
-    .work-index { padding-top: .7rem; color: var(--dark-muted); font-size: .68rem; }
+    .section-head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+    .section-head h2 { max-width: 16ch; margin: 0; font-size: clamp(2.7rem, 5vw, 5.2rem); font-weight: 550; letter-spacing: -.075em; line-height: .98; }
+    .work { background: var(--paper); color: var(--ink); }
+    .work-list { border-top: 1px solid var(--rule); }
+    .work-item { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(2.5rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--rule); }
+    .work-index { padding-top: .7rem; color: var(--quiet); font-size: .68rem; }
     .work-main { min-width: 0; }
-    .work-meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .7rem; color: var(--dark-muted); font-size: .8rem; }
+    .work-meta { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-bottom: .7rem; color: var(--quiet); font-size: .8rem; }
     .work-main h3 { margin: 0; font-size: clamp(2.4rem, 5.6vw, 5.4rem); font-weight: 550; letter-spacing: -.075em; line-height: .98; }
     .work-title-link { display: inline-block; min-height: 2.8rem; color: inherit; text-decoration: none; }
     .work-title-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-    .work-main > p { max-width: 48rem; margin: 1.15rem 0 0; color: #c2c2be; font-size: clamp(1rem, 1.45vw, 1.16rem); }
+    .work-main > p { max-width: 48rem; margin: 1.15rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.16rem); }
     .work-links { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-top: 1.2rem; }
     .work-links a { display: inline-flex; min-height: 2.8rem; align-items: center; font-size: .84rem; font-weight: 650; text-underline-offset: .25rem; }
     .work-links a:hover { text-decoration-thickness: 2px; }
-    .plugin-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 2rem; background: #ffffff42; border: 1px solid #ffffff42; }
-    .plugin-case { display: flex; min-height: 15rem; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--dark); text-decoration: none; }
-    .plugin-case:hover { background: #1b1b19; }
+    .plugin-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 2rem; background: var(--rule); border: 1px solid var(--rule); }
+    .plugin-case { display: flex; min-height: 15rem; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3.5vw, 2.5rem); background: var(--paper); text-decoration: none; }
+    .plugin-case:hover { background: #f4f4f1; }
     .plugin-case h4 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 550; letter-spacing: -.055em; }
-    .plugin-case p { max-width: 34rem; margin: .8rem 0 1.2rem; color: #d0d0cc; font-size: 1.08rem; line-height: 1.55; }
+    .plugin-case p { max-width: 34rem; margin: .8rem 0 1.2rem; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
     .plugin-case span { margin-top: auto; font-size: .92rem; text-decoration: underline; text-underline-offset: .25rem; }
-    .module-note { margin: 1.4rem 0 0; color: #d0d0cc; font-size: 1rem; line-height: 1.6; }
     .experience { background: var(--paper); }
     .current-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); margin-bottom: clamp(4rem, 8vw, 7rem); }
     .role { padding-top: .85rem; border-top: 1px solid var(--ink); }
@@ -147,13 +148,13 @@
     .stack-row { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
     .stack-row dt { color: var(--quiet); font-size: .64rem; }
     .stack-row dd { margin: 0; font-size: 1rem; font-weight: 550; }
-    .contact { padding: clamp(4rem, 8vw, 7rem) 0; background: var(--dark); color: var(--white); }
+    .contact { padding: clamp(4rem, 8vw, 7rem) 0; background: var(--paper); color: var(--ink); border-top: 1px solid var(--rule); }
     .contact-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
     .contact h2 { max-width: 13ch; margin: .8rem 0 1rem; font-size: clamp(3rem, 7vw, 6.8rem); font-weight: 550; letter-spacing: -.08em; line-height: .95; }
-    .contact p { max-width: 33rem; margin: 0; color: #c2c2be; }
+    .contact p { max-width: 33rem; margin: 0; color: var(--muted); }
     .contact-link { display: inline-flex; min-height: 3.2rem; align-items: center; gap: .55rem; font-size: .92rem; font-weight: 650; text-underline-offset: .3rem; }
-    .site-footer { background: var(--dark); color: var(--dark-muted); }
-    .footer-inner { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid #ffffff42; font-family: ui-monospace, monospace; font-size: .66rem; }
+    .site-footer { background: var(--paper); color: var(--muted); }
+    .footer-inner { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--rule); font-family: ui-monospace, monospace; font-size: .66rem; }
     .footer-inner a { min-height: 2.8rem; display: inline-flex; align-items: center; text-underline-offset: .25rem; }
     @media (max-width: 760px) {
       .nav { min-height: 4rem; }
@@ -165,11 +166,12 @@
       .nav-links .nav-github { padding-left: 0; border-left: 0; }
       .hero { min-height: auto; padding-top: 2rem; }
       .hero-kicker { flex-direction: column; align-items: flex-start; }
-      .hero-art { min-height: 16rem; }
+      .hero-art { min-height: 15rem; }
+      .cube-control, .cube-stage { min-height: 15rem; height: 15rem; }
+      .cube-stage::after { bottom: .4rem; }
       .hero-bottom { grid-template-columns: 1fr; gap: 1.4rem; }
       h1 { max-width: 10ch; font-size: clamp(3.4rem, 14vw, 6rem); }
       .hero-copy { margin-bottom: .8rem; }
-      .section-head { grid-template-columns: 1fr; gap: 1rem; }
       .section-head h2 { max-width: 15ch; }
       .work-item { grid-template-columns: 2.4rem minmax(0, 1fr); gap: .7rem; }
       .plugin-pair, .current-grid, .stack-grid { grid-template-columns: 1fr; }
@@ -185,6 +187,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; }
+      .cube { --cube-duration: 36s; }
     }
   </style>
 </head>
@@ -202,40 +205,29 @@
 
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-kicker eyebrow"><span>Minecraft software / Luca</span><span>Java · Rust · Paper · Fabric</span></div>
+      <div class="hero-kicker eyebrow"><span>Luca</span><span>Java · Rust · Paper · Fabric</span></div>
       <div class="hero-art">
-        <svg class="system-drawing" viewBox="0 0 640 380" role="img" aria-labelledby="drawing-title drawing-desc">
-          <title id="drawing-title">A voxel cube surrounded by three fine orbit lines</title>
-          <desc id="drawing-desc">A monochrome illustration representing server, client, and plugin work.</desc>
-          <g fill="none" stroke="currentColor" stroke-width="1.2">
-            <ellipse cx="320" cy="192" rx="246" ry="82" transform="rotate(-16 320 192)" opacity=".28"/>
-            <ellipse cx="320" cy="192" rx="214" ry="125" transform="rotate(34 320 192)" opacity=".48"/>
-            <ellipse cx="320" cy="192" rx="246" ry="82" transform="rotate(73 320 192)" opacity=".2"/>
-            <path d="M110 117h56m308 150h55M320 36v34m0 246v25" opacity=".3"/>
-          </g>
-          <g fill="currentColor">
-            <circle cx="125" cy="132" r="3"/><circle cx="500" cy="263" r="3"/><circle cx="320" cy="48" r="3"/>
-          </g>
-          <g stroke="currentColor" stroke-width="1.4">
-            <path d="m320 101 82 47-82 47-82-47z" fill="#fff"/>
-            <path d="m238 148 82 47v95l-82-47z" fill="#e3e3df"/>
-            <path d="m320 195 82-47v95l-82 47z" fill="#c8c8c3"/>
-            <path d="m279 124 82 47m-123 1 82 47m0-93v95m41-118v95m-82 23 82 47" fill="none" opacity=".7"/>
-          </g>
-          <g fill="currentColor" class="mono" font-size="10">
-            <text x="62" y="107">PAPER</text><text x="523" y="293">RUST</text><text x="295" y="359">FABRIC</text>
-          </g>
-        </svg>
+        <button class="cube-control" id="cube-control" type="button" aria-label="Speed up the rotating cube">
+          <span class="cube-stage" aria-hidden="true">
+            <span class="cube" id="cube">
+              <span class="cube-face cube-front"></span>
+              <span class="cube-face cube-back"></span>
+              <span class="cube-face cube-right"></span>
+              <span class="cube-face cube-left"></span>
+              <span class="cube-face cube-top"></span>
+              <span class="cube-face cube-bottom"></span>
+            </span>
+          </span>
+        </button>
       </div>
       <div class="hero-bottom">
         <div>
-          <p class="eyebrow">Independent developer / server operator</p>
-          <h1 id="hero-title">I build Minecraft software.</h1>
+          <h1 id="hero-title">Minecraft developer</h1>
         </div>
         <div>
-          <p class="hero-copy">Java plugins for Paper and mods for Fabric. Bread Client is my Rust launcher. I also run BreadSMP and maintain the software behind it.</p>
-          <div class="hero-facts"><span>11 Paper plugins</span><span>Rust desktop app</span><span>Live server ops</span></div>
-          <a class="hero-link" href="#work">See selected work ↓</a>
+          <p class="hero-copy">Paper plugins, Fabric mods, and Bread Client, my Rust launcher. I run BreadSMP.</p>
+          <div class="hero-facts"><span>11 Paper plugins</span><span>Rust launcher</span><span>Server owner</span></div>
+          <a class="hero-link" href="#work">Projects ↓</a>
         </div>
       </div>
     </section>
@@ -243,16 +235,15 @@
     <section class="section work" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">Software I build and maintain.</h2>
+          <h2 id="work-title">Selected work</h2>
         </div>
         <div class="work-list">
           <article class="work-item">
-            <div class="work-index">01 / App</div>
+            <div class="work-index">01</div>
             <div class="work-main">
               <p class="work-meta"><span>Rust</span><span>Desktop</span><span>In development</span></p>
               <h3><a class="work-title-link" href="https://github.com/lucastieglbauer123-dev/Bread-client" target="_blank" rel="noopener noreferrer">Bread Client ↗</a></h3>
-              <p>A Minecraft launcher forked from the Modrinth App. I’m building it in Rust, with a separate project site and source repository.</p>
+              <p>A Minecraft launcher forked from the Modrinth App, written in Rust.</p>
               <div class="work-links">
                 <a href="https://github.com/lucastieglbauer123-dev/Bread-client" target="_blank" rel="noopener noreferrer">Source code ↗</a>
                 <a href="https://lucastieglbauer123-dev.github.io/Bread-client/" target="_blank" rel="noopener noreferrer">Project site ↗</a>
@@ -260,24 +251,23 @@
             </div>
           </article>
           <article class="work-item">
-            <div class="work-index">02 / Paper</div>
+            <div class="work-index">02</div>
             <div class="work-main">
               <p class="work-meta"><span>Java</span><span>11 standalone plugins</span></p>
               <h3><a class="work-title-link" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">BreadSMP Plugins ↗</a></h3>
               <div class="plugin-pair">
                 <a class="plugin-case" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadsteal" target="_blank" rel="noopener noreferrer">
                   <h4>BreadSteal</h4>
-                  <p>Players steal hearts on kills, craft heart fragments, gift hearts, and revive one another.</p>
-                  <span>Read the docs and source ↗</span>
+                  <p>LifeSteal with heart fragments, gifting, and revives.</p>
+                  <span>Docs and source ↗</span>
                 </a>
                 <a class="plugin-case" href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins/blob/main/README.md#breadmoney" target="_blank" rel="noopener noreferrer">
                   <h4>BreadMoney</h4>
-                  <p>Balances and transfers use integer cents. Cash notes are signed, and withdrawals return items that do not fit.</p>
-                  <span>Read the docs and source ↗</span>
+                  <p>An in-game economy with payments and signed cash notes.</p>
+                  <span>Docs and source ↗</span>
                 </a>
               </div>
-              <p class="module-note">Also included: BreadRanked, BreadLands, BreadDuel, BreadAnarchy, BreadOrigins, BreadBridge, ValeEssentials, ValeRefunds, and KissMarryKill.</p>
-              <div class="work-links"><a href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">Plugin repository ↗</a></div>
+              <div class="work-links"><a href="https://github.com/lucastieglbauer123-dev/breadsmp-plugins" target="_blank" rel="noopener noreferrer">All 11 plugins ↗</a></div>
             </div>
           </article>
         </div>
@@ -287,41 +277,39 @@
     <section class="section experience" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Server and team work</p>
-          <h2 id="experience-title">Minecraft server work</h2>
+          <h2 id="experience-title">Experience</h2>
         </div>
         <div class="current-grid">
           <article class="role">
             <p class="role-state">Current / BreadSMP</p>
             <h3>Owner &amp; operator</h3>
             <p class="role-title">Paper server</p>
-            <p>I run the server and handle hosting, plugins, permissions, moderation, and partnerships.</p>
+            <p>Server setup, plugin development, permissions, and day-to-day operations.</p>
           </article>
           <article class="role">
             <p class="role-state">Current / ValenMC</p>
             <h3>Senior moderator</h3>
             <p class="role-title">Minecraft community</p>
-            <p>I review reports, handle moderation, and work with the staff team on server rules and day-to-day cases.</p>
+            <p>Player reports, moderation, and staff rules.</p>
           </article>
         </div>
         <div class="past-head">
           <h3>Previous roles</h3>
-          <p>Co-owner, development, and senior administration</p>
+          <p>Server ownership, development, and administration</p>
         </div>
         <div class="past-list">
-          <div class="past-row"><h4>KingSMP<span>Co-owner / developer</span></h4><p>Co-owned the server and worked on development and day-to-day operations.</p></div>
-          <div class="past-row"><h4>ParadoxSMP<span>Co-owner</span></h4><p>Co-owned the server and took part in running the community.</p></div>
-          <div class="past-row"><h4>CatSMP<span>Co-owner</span></h4><p>Co-owned the server and handled day-to-day server operations.</p></div>
-          <div class="past-row"><h4>Three other servers<span>Senior admin / developer</span></h4><p>Held senior admin or developer positions across three Minecraft servers.</p></div>
+          <div class="past-row"><h4>KingSMP<span>Co-owner / developer</span></h4><p>Development and server operations.</p></div>
+          <div class="past-row"><h4>ParadoxSMP<span>Co-owner</span></h4><p>Server and community management.</p></div>
+          <div class="past-row"><h4>CatSMP<span>Co-owner</span></h4><p>Server operations.</p></div>
+          <div class="past-row"><h4>Three other servers<span>Senior admin / developer</span></h4><p>Administration and plugin development.</p></div>
         </div>
-        <p class="past-summary">Across these teams, my work included server setup and host moves, plugin configuration and conflict fixes, permission and rank systems, moderation rules, and partnerships.</p>
+        <p class="past-summary">Other work: host moves, plugin conflict fixes, permissions, ranks, and staff rules.</p>
       </div>
     </section>
 
     <section class="section stack" id="stack" aria-labelledby="stack-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Stack</p>
           <h2 id="stack-title">Languages &amp; tools</h2>
         </div>
         <dl class="stack-grid">
@@ -337,9 +325,8 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Have a Minecraft project?</h2>
-          <p>For plugin work, mods, or server systems, reach me on GitHub.</p>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Message me on GitHub.</p>
         </div>
         <a class="contact-link" href="https://github.com/lucastieglbauer123-dev" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
       </div>
@@ -365,6 +352,14 @@
     links.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeMenu();
+    });
+    const cube = document.getElementById("cube");
+    const cubeControl = document.getElementById("cube-control");
+    let cubeDuration = Number.parseFloat(window.getComputedStyle(cube).animationDuration) || 22;
+    cubeControl.addEventListener("click", () => {
+      cubeDuration = Math.max(1.8, cubeDuration * .72);
+      cube.style.animationDuration = `${cubeDuration.toFixed(1)}s`;
+      cubeControl.setAttribute("aria-label", cubeDuration === 1.8 ? "Cube at maximum speed" : "Cube speed increased. Click to speed it up again");
     });
   </script>
 </body>
