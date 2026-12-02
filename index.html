@@ -73,7 +73,7 @@
     .orbit-control { position: relative; display: block; width: min(100%, 64rem); height: clamp(26rem, 40vw, 33rem); padding: 0; border: 0; background: transparent; color: var(--ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
     .orbit-control:focus-visible { outline: 2px solid var(--ink); outline-offset: 8px; }
     .orbit-control.is-dragging { cursor: grabbing; }
-    .orbit-control::before { position: absolute; top: 78%; left: 50%; width: min(50%, 24rem); height: 2.4rem; border-radius: 50%; background: radial-gradient(ellipse, #1113, transparent 72%); content: ""; filter: blur(14px); transform: translateX(-50%); pointer-events: none; }
+    .orbit-control::before { position: absolute; top: 78%; left: 50%; width: min(54%, 27rem); height: 2.6rem; border-radius: 50%; background: radial-gradient(ellipse, #1115, transparent 72%); content: ""; filter: blur(16px); transform: translateX(-50%); pointer-events: none; }
     .orbit-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
     .hero-bottom { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
     h1, h2, h3, p { margin-top: 0; }
@@ -474,7 +474,7 @@
       ]);
     }
 
-    function sphereGeometry(rows = 64, columns = 96) {
+    function sphereGeometry(rows = 88, columns = 128) {
       const vertices = [];
       const indices = [];
       for (let row = 0; row <= rows; row++) {
@@ -484,7 +484,7 @@
           const x = Math.sin(latitude) * Math.cos(longitude);
           const y = Math.cos(latitude);
           const z = Math.sin(latitude) * Math.sin(longitude);
-          vertices.push(x, y, z, x, y, z, .83, .83, .81);
+          vertices.push(x, y, z, x, y, z, .12, .12, .12);
         }
       }
       for (let row = 0; row < rows; row++) {
@@ -501,17 +501,38 @@
       const vertices = [];
       const indices = [];
       const faces = [
-        { normal: [0, 0, 1], color: [.93, .93, .91], corners: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
-        { normal: [0, 0, -1], color: [.48, .48, .46], corners: [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]] },
-        { normal: [1, 0, 0], color: [.72, .72, .70], corners: [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]] },
-        { normal: [-1, 0, 0], color: [.83, .83, .81], corners: [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]] },
-        { normal: [0, 1, 0], color: [.98, .98, .96], corners: [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]] },
-        { normal: [0, -1, 0], color: [.34, .34, .32], corners: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]] },
+        { axis: 2, sign: 1, u: 0, v: 1, color: [.88, .88, .86] },
+        { axis: 2, sign: -1, u: 0, v: 1, color: [.42, .42, .40] },
+        { axis: 0, sign: 1, u: 2, v: 1, color: [.68, .68, .66] },
+        { axis: 0, sign: -1, u: 2, v: 1, color: [.78, .78, .76] },
+        { axis: 1, sign: 1, u: 0, v: 2, color: [.94, .94, .92] },
+        { axis: 1, sign: -1, u: 0, v: 2, color: [.32, .32, .30] },
       ];
+      const bevel = .13;
+      const steps = 8;
       for (const face of faces) {
         const start = vertices.length / 9;
-        for (const point of face.corners) vertices.push(...point, ...face.normal, ...face.color);
-        indices.push(start, start + 1, start + 2, start, start + 2, start + 3);
+        for (let row = 0; row <= steps; row++) {
+          for (let column = 0; column <= steps; column++) {
+            const point = [0, 0, 0];
+            point[face.axis] = face.sign;
+            point[face.u] = column / steps * 2 - 1;
+            point[face.v] = row / steps * 2 - 1;
+            const core = point.map(value => Math.max(-1 + bevel, Math.min(1 - bevel, value)));
+            const delta = point.map((value, index) => value - core[index]);
+            const length = Math.hypot(...delta) || 1;
+            const normal = delta.map(value => value / length);
+            const rounded = core.map((value, index) => value + normal[index] * bevel);
+            vertices.push(...rounded, ...normal, ...face.color);
+          }
+        }
+        for (let row = 0; row < steps; row++) {
+          for (let column = 0; column < steps; column++) {
+            const a = start + row * (steps + 1) + column;
+            const b = a + steps + 1;
+            indices.push(a, a + 1, b, a + 1, b + 1, b);
+          }
+        }
       }
       return { vertices, indices };
     }
@@ -527,7 +548,7 @@
           const x = (1 + .006 * cosine) * Math.cos(around);
           const y = (1 + .006 * cosine) * Math.sin(around);
           const z = .006 * sine;
-          vertices.push(x, y, z, cosine * Math.cos(around), cosine * Math.sin(around), sine, .58, .58, .56);
+          vertices.push(x, y, z, cosine * Math.cos(around), cosine * Math.sin(around), sine, .38, .38, .38);
         }
       }
       for (let segment = 0; segment < segments; segment++) {
@@ -549,11 +570,13 @@
       varying vec3 v_normal;
       varying vec3 v_world;
       varying vec3 v_color;
+      varying vec3 v_local;
       void main() {
         vec4 world = u_model * vec4(a_position, 1.0);
         v_world = world.xyz;
         v_normal = normalize((u_model * vec4(a_normal, 0.0)).xyz);
         v_color = a_color;
+        v_local = a_position;
         gl_Position = u_mvp * vec4(a_position, 1.0);
       }
     `;
@@ -568,6 +591,22 @@
       varying vec3 v_normal;
       varying vec3 v_world;
       varying vec3 v_color;
+      varying vec3 v_local;
+      float hash3(vec3 point) {
+        point = fract(point * .3183099 + vec3(.13, .27, .19));
+        point *= 17.0;
+        return fract(point.x * point.y * point.z * (point.x + point.y + point.z));
+      }
+      float noise3(vec3 point) {
+        vec3 cell = floor(point);
+        vec3 blend = fract(point);
+        blend = blend * blend * (3.0 - 2.0 * blend);
+        float a = mix(hash3(cell), hash3(cell + vec3(1.0, 0.0, 0.0)), blend.x);
+        float b = mix(hash3(cell + vec3(0.0, 1.0, 0.0)), hash3(cell + vec3(1.0, 1.0, 0.0)), blend.x);
+        float c = mix(hash3(cell + vec3(0.0, 0.0, 1.0)), hash3(cell + vec3(1.0, 0.0, 1.0)), blend.x);
+        float d = mix(hash3(cell + vec3(0.0, 1.0, 1.0)), hash3(cell + vec3(1.0, 1.0, 1.0)), blend.x);
+        return mix(mix(a, b, blend.y), mix(c, d, blend.y), blend.z);
+      }
       void main() {
         vec3 normal = normalize(v_normal);
         vec3 view_direction = normalize(u_camera - v_world);
@@ -576,11 +615,26 @@
         float diffuse = max(dot(normal, key_direction), 0.0);
         float fill = max(dot(normal, fill_direction), 0.0);
         vec3 half_vector = normalize(key_direction + view_direction);
-        float specular = pow(max(dot(normal, half_vector), 0.0), u_surface < 0.5 ? 48.0 : 22.0);
-        float rim = pow(1.0 - max(dot(normal, view_direction), 0.0), 2.4);
-        vec3 color = v_color * (0.27 + diffuse * 0.70 + fill * 0.34) + vec3(specular * 0.42 + rim * 0.20);
-        if (u_surface > 1.5) {
-          color *= 0.82;
+        float specular = pow(max(dot(normal, half_vector), 0.0), u_surface < 0.5 ? 48.0 : 28.0);
+        float broad_specular = pow(max(dot(normal, half_vector), 0.0), 14.0);
+        float rim = pow(1.0 - max(dot(normal, view_direction), 0.0), 2.0);
+        vec3 color;
+        if (u_surface < 0.5) {
+          vec3 local = normalize(v_local);
+          float latitude = asin(clamp(local.y, -1.0, 1.0));
+          float longitude = atan(local.z, local.x);
+          float latitude_lines = 1.0 - smoothstep(.014, .030, abs(sin(latitude * 14.0)));
+          float longitude_lines = 1.0 - smoothstep(.012, .028, abs(sin(longitude * 12.0)) * max(cos(latitude), .06));
+          float grid = max(latitude_lines, longitude_lines);
+          float broad_texture = noise3(local * 8.0) - .5;
+          float fine_texture = noise3(local * 23.0) - .5;
+          float material = .12 + broad_texture * .075 + fine_texture * .014;
+          vec3 base = vec3(material) * (.18 + diffuse * .70 + fill * .22);
+          base = mix(base, vec3(.47, .47, .46), grid * .72);
+          color = base + vec3(specular * .76 + broad_specular * .08 + rim * .29);
+        } else {
+          color = v_color * (.22 + diffuse * .70 + fill * .30) + vec3(specular * .56 + rim * .18);
+          if (u_surface > 1.5) color *= .82;
         }
         gl_FragColor = vec4(clamp(color, 0.0, 1.0), u_opacity);
       }
@@ -657,7 +711,7 @@
       const smallSide = Math.min(width, height);
       const sizeScale = Math.min(1, smallSide / 480);
       bodies.forEach(body => { body.size = body.baseSize * sizeScale; });
-      sphereRadius = Math.min(140, smallSide * .27);
+      sphereRadius = Math.min(190, smallSide * .35);
       const largestCube = Math.max(...bodies.map(body => body.size / 2));
       orbitLimit = smallSide * .56;
       orbitRadius = Math.min(
@@ -716,9 +770,9 @@
         gl.drawElements(gl.TRIANGLES, mesh.indexCount, gl.UNSIGNED_SHORT, 0);
       }
 
-      drawMesh(ringMesh, modelMatrix(0, 0, 0, 67, -7, -13, orbitRadius * 1.05), 2, .40);
-      drawMesh(ringMesh, modelMatrix(0, 0, 0, 14, 64, 26, orbitRadius * 1.13), 2, .29);
-      drawMesh(ringMesh, modelMatrix(0, 0, 0, 79, 34, -48, orbitRadius * 1.2), 2, .20);
+      drawMesh(ringMesh, modelMatrix(0, 0, 0, 67, -7, -13, orbitRadius * 1.05), 2, .62);
+      drawMesh(ringMesh, modelMatrix(0, 0, 0, 14, 64, 26, orbitRadius * 1.13), 2, .43);
+      drawMesh(ringMesh, modelMatrix(0, 0, 0, 79, 34, -48, orbitRadius * 1.2), 2, .30);
       drawMesh(sphereMesh, modelMatrix(0, 0, 0, sphereSpinX, sphereSpinY, 0, sphereRadius), 0, 1);
       for (const body of bodies) {
         drawMesh(cubeMesh, modelMatrix(body.x, body.y, body.z, body.rx, body.ry, body.rz, body.size / 2), 1, 1);
