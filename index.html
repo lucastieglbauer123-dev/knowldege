@@ -170,34 +170,13 @@
     .hero-facts li span { display: block; font-weight: 620; font-size: .95rem; line-height: 1.4; }
     .hero-facts li small { display: block; font-weight: 450; font-size: .8rem; color: var(--muted); margin-top: .15rem; }
 
-    .stage {
-      position: relative; border: 1px solid var(--rule-2); border-radius: 18px; overflow: hidden;
-      background-color: #F3F0E6;
-      background-image:
-        linear-gradient(rgba(27, 25, 21, .05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27, 25, 21, .05) 1px, transparent 1px);
-      background-size: 26px 26px;
-      aspect-ratio: 1 / .94; min-height: 340px;
+    .hero-art { position: relative; }
+    .hero-art-inner { animation: island-bob 7s ease-in-out infinite alternate; }
+    .hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    @keyframes island-bob {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
     }
-    .stage::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 253, 247, .75), transparent 70%);
-    }
-    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
-    .stage canvas.dragging { cursor: grabbing; }
-    .stage-tag {
-      position: absolute; z-index: 2; font-family: var(--mono); font-size: .66rem;
-      letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-      background: rgba(250, 248, 242, .85); border: 1px solid var(--rule);
-      padding: .32rem .6rem; border-radius: 999px; pointer-events: none;
-    }
-    .stage-tag.tl { top: .9rem; left: .9rem; }
-    .stage-tag.tr { top: .9rem; right: .9rem; }
-    .stage-tag.bl { bottom: .9rem; left: .9rem; }
-    .stage-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; margin-top: .85rem; }
-    .stage-legend span { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
-    .stage-legend i { width: 10px; height: 10px; border: 1px solid rgba(27, 25, 21, .2); background: var(--c); display: inline-block; }
-
     /* ---------- projects ---------- */
     .work { border-top: 1px solid var(--rule); }
     .project {
@@ -401,7 +380,7 @@
     /* ---------- responsive ---------- */
     @media (max-width: 980px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .stage { aspect-ratio: 1 / .82; min-height: 320px; }
+      .hero-art { width: min(100%, 33rem); margin: 1rem auto 0; }
       .project { grid-template-columns: 1fr; gap: 1.75rem; }
       .project-copy > p { max-width: 42rem; }
       .cap-row { grid-template-columns: 2.4rem 1fr; }
@@ -427,7 +406,7 @@
       .hero-facts { grid-template-columns: 1fr; }
       .hero-facts li { padding: 1rem 0; }
       .hero-facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-      .stage { min-height: 300px; aspect-ratio: 1 / .95; }
+      .hero-art { margin-top: .5rem; }
       .launcher { grid-template-columns: 1fr; }
       .side-nav { display: flex; overflow-x: auto; margin-top: .9rem; padding-bottom: .2rem; }
       .side-nav span { white-space: nowrap; }
@@ -447,6 +426,7 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
       .js [data-reveal] { opacity: 1; transform: none; }
+      .hero-art-inner { animation: none; }
     }
   </style>
 </head>
@@ -497,21 +477,330 @@
         </div>
 
         <div>
-          <div class="stage" id="voxel-stage">
-            <span class="stage-tag tl" aria-hidden="true">Voxel island · live</span>
-            <span class="stage-tag tr" aria-hidden="true">Canvas 2D</span>
-            <span class="stage-tag bl" aria-hidden="true">Drag to spin — or use ← →</span>
-            <canvas id="voxel-canvas" tabindex="0" role="img"
-              aria-label="Interactive voxel island. Drag, or use the left and right arrow keys, to rotate it.">
-              A floating voxel island made of grass, dirt, stone, wood and leaves.
-            </canvas>
-          </div>
-          <div class="stage-legend" aria-hidden="true">
-            <span><i style="--c:#77A75A"></i>Grass</span>
-            <span><i style="--c:#86643F"></i>Dirt</span>
-            <span><i style="--c:#8B867C"></i>Stone</span>
-            <span><i style="--c:#85603A"></i>Wood</span>
-            <span><i style="--c:#557C46"></i>Leaves</span>
+          <div class="hero-art" id="hero-art" role="img" aria-label="Illustration of a floating voxel island with a tree and small orbiting blocks.">
+            <div class="hero-art-inner">
+            <svg viewBox="0 0 609 726" fill="none" aria-hidden="true" focusable="false">
+            <defs><radialGradient id="isl-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3A422A" stop-opacity=".26"/><stop offset="100%" stop-color="#3A422A" stop-opacity="0"/></radialGradient></defs>
+            <ellipse cx="304" cy="682" rx="200" ry="34" fill="url(#isl-sh)"/>
+            <g stroke="rgba(27,25,21,0.14)" stroke-width="2" stroke-linejoin="round">
+            <polygon points="121,211 80,200 80,163 121,174" fill="#8F6F47"/>
+            <polygon points="121,174 80,163 80,172 121,183" fill="#679550"/>
+            <polygon points="121,211 140,187 140,150 121,174" fill="#755A38"/>
+            <polygon points="121,174 140,150 140,159 121,183" fill="#679550"/>
+            <polygon points="80,163 99,139 140,150 121,174" fill="#71A355"/>
+            <polygon points="220,291 202,335 202,271 220,227" fill="#755A38"/>
+            <polygon points="220,227 202,271 202,286 220,242" fill="#679550"/>
+            <polygon points="126,324 202,335 202,271 126,260" fill="#8F6F47"/>
+            <polygon points="126,260 202,271 202,286 126,276" fill="#679550"/>
+            <polygon points="144,216 220,227 202,271 126,260" fill="#71A355"/>
+            <polygon points="211,106 195,144 195,89 211,52" fill="#436636"/>
+            <polygon points="130,135 195,144 195,89 130,80" fill="#557C46"/>
+            <polygon points="146,43 211,52 195,89 130,80" fill="#679354"/>
+            <polygon points="297,301 278,345 278,281 297,237" fill="#755A38"/>
+            <polygon points="297,237 278,281 278,297 297,253" fill="#679550"/>
+            <polygon points="202,335 278,345 278,281 202,271" fill="#8F6F47"/>
+            <polygon points="202,271 278,281 278,297 202,286" fill="#679550"/>
+            <polygon points="220,227 297,237 278,281 202,271" fill="#71A355"/>
+            <polygon points="297,365 278,409 278,345 297,301" fill="#6E5334"/>
+            <polygon points="202,399 278,409 278,345 202,335" fill="#86683F"/>
+            <polygon points="220,291 297,301 278,345 202,335" fill="#9A7A52"/>
+            <polygon points="62,166 26,164 26,135 62,136" fill="#557C46"/>
+            <polygon points="62,166 65,145 65,116 62,136" fill="#436636"/>
+            <polygon points="65,116 62,136 26,135 29,114" fill="#679354"/>
+            <polygon points="373,312 355,356 355,292 373,248" fill="#755A38"/>
+            <polygon points="373,248 355,292 355,307 373,263" fill="#679550"/>
+            <polygon points="278,345 355,356 355,292 278,281" fill="#8F6F47"/>
+            <polygon points="278,281 355,292 355,307 278,297" fill="#679550"/>
+            <polygon points="297,237 373,248 355,292 278,281" fill="#71A355"/>
+            <polygon points="373,376 355,420 355,356 373,312" fill="#6E5334"/>
+            <polygon points="278,409 355,420 355,356 278,345" fill="#86683F"/>
+            <polygon points="297,301 373,312 355,356 278,345" fill="#9A7A52"/>
+            <polygon points="373,440 355,484 355,420 373,376" fill="#6E5334"/>
+            <polygon points="278,473 355,484 355,420 278,409" fill="#86683F"/>
+            <polygon points="297,365 373,376 355,420 278,409" fill="#9A7A52"/>
+            <polygon points="449,323 431,367 431,303 449,259" fill="#755A38"/>
+            <polygon points="449,259 431,303 431,318 449,274" fill="#679550"/>
+            <polygon points="355,356 431,367 431,303 355,292" fill="#8F6F47"/>
+            <polygon points="355,292 431,303 431,318 355,307" fill="#679550"/>
+            <polygon points="373,248 449,259 431,303 355,292" fill="#71A355"/>
+            <polygon points="449,387 431,431 431,367 449,323" fill="#6E5334"/>
+            <polygon points="355,420 431,431 431,367 355,356" fill="#86683F"/>
+            <polygon points="373,312 449,323 431,367 355,356" fill="#9A7A52"/>
+            <polygon points="130,135 115,172 115,118 130,80" fill="#436636"/>
+            <polygon points="50,163 115,172 115,118 50,109" fill="#557C46"/>
+            <polygon points="65,71 130,80 115,118 50,109" fill="#679354"/>
+            <polygon points="525,333 507,377 507,313 525,269" fill="#755A38"/>
+            <polygon points="525,269 507,313 507,328 525,284" fill="#679550"/>
+            <polygon points="431,367 507,377 507,313 431,303" fill="#8F6F47"/>
+            <polygon points="431,303 507,313 507,328 431,318" fill="#679550"/>
+            <polygon points="449,259 525,269 507,313 431,303" fill="#71A355"/>
+            <polygon points="202,335 184,379 184,315 202,271" fill="#755A38"/>
+            <polygon points="202,271 184,315 184,330 202,286" fill="#679550"/>
+            <polygon points="108,368 184,379 184,315 108,304" fill="#8F6F47"/>
+            <polygon points="108,304 184,315 184,330 108,320" fill="#679550"/>
+            <polygon points="126,260 202,271 184,315 108,304" fill="#71A355"/>
+            <polygon points="202,399 184,443 184,379 202,335" fill="#6E5334"/>
+            <polygon points="108,432 184,443 184,379 108,368" fill="#86683F"/>
+            <polygon points="126,324 202,335 184,379 108,368" fill="#9A7A52"/>
+            <polygon points="202,271 184,315 184,251 202,207" fill="#6A4A2B"/>
+            <polygon points="108,304 184,315 184,251 108,240" fill="#85603A"/>
+            <polygon points="126,196 202,207 184,251 108,240" fill="#B0824A"/>
+            <polygon points="202,207 184,251 184,187 202,143" fill="#6A4A2B"/>
+            <polygon points="108,240 184,251 184,187 108,176" fill="#85603A"/>
+            <polygon points="126,132 202,143 184,187 108,176" fill="#B0824A"/>
+            <polygon points="195,144 179,181 179,127 195,89" fill="#436636"/>
+            <polygon points="115,172 179,181 179,127 115,118" fill="#557C46"/>
+            <polygon points="130,80 195,89 179,127 115,118" fill="#679354"/>
+            <polygon points="195,89 179,127 179,72 195,35" fill="#436636"/>
+            <polygon points="115,118 179,127 179,72 115,63" fill="#557C46"/>
+            <polygon points="130,26 195,35 179,72 115,63" fill="#679354"/>
+            <polygon points="260,153 244,190 244,136 260,98" fill="#436636"/>
+            <polygon points="179,181 244,190 244,136 179,127" fill="#557C46"/>
+            <polygon points="195,89 260,98 244,136 179,127" fill="#679354"/>
+            <polygon points="343,294 339,305 339,289 343,279" fill="#A99368"/>
+            <polygon points="320,302 339,305 339,289 320,287" fill="#BFA87B"/>
+            <polygon points="325,276 343,279 339,289 320,287" fill="#D3BE8F"/>
+            <polygon points="278,345 260,389 260,325 278,281" fill="#755A38"/>
+            <polygon points="278,281 260,325 260,341 278,297" fill="#679550"/>
+            <polygon points="184,379 260,389 260,325 184,315" fill="#8F6F47"/>
+            <polygon points="184,315 260,325 260,341 184,330" fill="#679550"/>
+            <polygon points="202,271 278,281 260,325 184,315" fill="#71A355"/>
+            <polygon points="278,281 260,325 260,261 278,217" fill="#755A38"/>
+            <polygon points="278,217 260,261 260,277 278,233" fill="#679550"/>
+            <polygon points="184,315 260,325 260,261 184,251" fill="#8F6F47"/>
+            <polygon points="184,251 260,261 260,277 184,266" fill="#679550"/>
+            <polygon points="202,207 278,217 260,261 184,251" fill="#71A355"/>
+            <polygon points="278,409 260,453 260,389 278,345" fill="#6E5334"/>
+            <polygon points="184,443 260,453 260,389 184,379" fill="#86683F"/>
+            <polygon points="202,335 278,345 260,389 184,379" fill="#9A7A52"/>
+            <polygon points="278,473 260,517 260,453 278,409" fill="#6E5334"/>
+            <polygon points="184,507 260,517 260,453 184,443" fill="#86683F"/>
+            <polygon points="202,399 278,409 260,453 184,443" fill="#9A7A52"/>
+            <polygon points="355,356 336,400 336,336 355,292" fill="#755A38"/>
+            <polygon points="355,292 336,336 336,351 355,307" fill="#679550"/>
+            <polygon points="260,389 336,400 336,336 260,325" fill="#8F6F47"/>
+            <polygon points="260,325 336,336 336,351 260,341" fill="#679550"/>
+            <polygon points="278,281 355,292 336,336 260,325" fill="#71A355"/>
+            <polygon points="355,420 336,464 336,400 355,356" fill="#6E5334"/>
+            <polygon points="260,453 336,464 336,400 260,389" fill="#86683F"/>
+            <polygon points="278,345 355,356 336,400 260,389" fill="#9A7A52"/>
+            <polygon points="355,484 336,528 336,464 355,420" fill="#716C63"/>
+            <polygon points="260,517 336,528 336,464 260,453" fill="#8B867C"/>
+            <polygon points="278,409 355,420 336,464 260,453" fill="#A19B90"/>
+            <polygon points="355,548 336,592 336,528 355,484" fill="#716C63"/>
+            <polygon points="260,581 336,592 336,528 260,517" fill="#8B867C"/>
+            <polygon points="278,473 355,484 336,528 260,517" fill="#A19B90"/>
+            <polygon points="549,178 524,167 524,141 549,152" fill="#C08F3A"/>
+            <polygon points="549,178 568,164 568,138 549,152" fill="#9C742C"/>
+            <polygon points="568,138 549,152 524,141 543,127" fill="#D9A94F"/>
+            <polygon points="431,367 412,411 412,347 431,303" fill="#755A38"/>
+            <polygon points="431,303 412,347 412,362 431,318" fill="#679550"/>
+            <polygon points="336,400 412,411 412,347 336,336" fill="#8F6F47"/>
+            <polygon points="336,336 412,347 412,362 336,351" fill="#679550"/>
+            <polygon points="355,292 431,303 412,347 336,336" fill="#71A355"/>
+            <polygon points="431,431 412,475 412,411 431,367" fill="#6E5334"/>
+            <polygon points="336,464 412,475 412,411 336,400" fill="#86683F"/>
+            <polygon points="355,356 431,367 412,411 336,400" fill="#9A7A52"/>
+            <polygon points="431,495 412,539 412,475 431,431" fill="#6E5334"/>
+            <polygon points="336,528 412,539 412,475 336,464" fill="#86683F"/>
+            <polygon points="355,420 431,431 412,475 336,464" fill="#9A7A52"/>
+            <polygon points="179,181 164,219 164,164 179,127" fill="#436636"/>
+            <polygon points="99,210 164,219 164,164 99,155" fill="#557C46"/>
+            <polygon points="115,118 179,127 164,164 99,155" fill="#679354"/>
+            <polygon points="507,377 489,421 489,357 507,313" fill="#755A38"/>
+            <polygon points="507,313 489,357 489,372 507,328" fill="#679550"/>
+            <polygon points="412,411 489,421 489,357 412,347" fill="#8F6F47"/>
+            <polygon points="412,347 489,357 489,372 412,362" fill="#679550"/>
+            <polygon points="431,303 507,313 489,357 412,347" fill="#71A355"/>
+            <polygon points="500,315 484,353 484,298 500,261" fill="#436636"/>
+            <polygon points="420,344 484,353 484,298 420,289" fill="#557C46"/>
+            <polygon points="435,252 500,261 484,298 420,289" fill="#679354"/>
+            <polygon points="507,441 489,485 489,421 507,377" fill="#6E5334"/>
+            <polygon points="412,475 489,485 489,421 412,411" fill="#86683F"/>
+            <polygon points="431,367 507,377 489,421 412,411" fill="#9A7A52"/>
+            <polygon points="184,379 166,423 166,359 184,315" fill="#755A38"/>
+            <polygon points="184,315 166,359 166,374 184,330" fill="#679550"/>
+            <polygon points="89,412 166,423 166,359 89,348" fill="#8F6F47"/>
+            <polygon points="89,348 166,359 166,374 89,364" fill="#679550"/>
+            <polygon points="108,304 184,315 166,359 89,348" fill="#71A355"/>
+            <polygon points="184,443 166,487 166,423 184,379" fill="#6E5334"/>
+            <polygon points="89,476 166,487 166,423 89,412" fill="#86683F"/>
+            <polygon points="108,368 184,379 166,423 89,412" fill="#9A7A52"/>
+            <polygon points="184,507 166,551 166,487 184,443" fill="#6E5334"/>
+            <polygon points="89,540 166,551 166,487 89,476" fill="#86683F"/>
+            <polygon points="108,432 184,443 166,487 89,476" fill="#9A7A52"/>
+            <polygon points="260,389 242,433 242,369 260,325" fill="#755A38"/>
+            <polygon points="260,325 242,369 242,385 260,341" fill="#679550"/>
+            <polygon points="166,423 242,433 242,369 166,359" fill="#8F6F47"/>
+            <polygon points="166,359 242,369 242,385 166,374" fill="#679550"/>
+            <polygon points="184,315 260,325 242,369 166,359" fill="#71A355"/>
+            <polygon points="260,453 242,497 242,433 260,389" fill="#6E5334"/>
+            <polygon points="166,487 242,497 242,433 166,423" fill="#86683F"/>
+            <polygon points="184,379 260,389 242,433 166,423" fill="#9A7A52"/>
+            <polygon points="260,517 242,561 242,497 260,453" fill="#716C63"/>
+            <polygon points="166,551 242,561 242,497 166,487" fill="#8B867C"/>
+            <polygon points="184,443 260,453 242,497 166,487" fill="#A19B90"/>
+            <polygon points="260,581 242,625 242,561 260,517" fill="#716C63"/>
+            <polygon points="166,615 242,625 242,561 166,551" fill="#8B867C"/>
+            <polygon points="184,507 260,517 242,561 166,551" fill="#A19B90"/>
+            <polygon points="418,337 412,352 412,330 418,315" fill="#436636"/>
+            <polygon points="386,348 412,352 412,330 386,327" fill="#557C46"/>
+            <polygon points="392,312 418,315 412,330 386,327" fill="#679354"/>
+            <polygon points="336,400 318,444 318,380 336,336" fill="#755A38"/>
+            <polygon points="336,336 318,380 318,395 336,351" fill="#679550"/>
+            <polygon points="242,433 318,444 318,380 242,369" fill="#8F6F47"/>
+            <polygon points="242,369 318,380 318,395 242,385" fill="#679550"/>
+            <polygon points="260,325 336,336 318,380 242,369" fill="#71A355"/>
+            <polygon points="336,464 318,508 318,444 336,400" fill="#6E5334"/>
+            <polygon points="242,497 318,508 318,444 242,433" fill="#86683F"/>
+            <polygon points="260,389 336,400 318,444 242,433" fill="#9A7A52"/>
+            <polygon points="336,528 318,572 318,508 336,464" fill="#716C63"/>
+            <polygon points="242,561 318,572 318,508 242,497" fill="#8B867C"/>
+            <polygon points="260,453 336,464 318,508 242,497" fill="#A19B90"/>
+            <polygon points="336,592 318,636 318,572 336,528" fill="#716C63"/>
+            <polygon points="242,625 318,636 318,572 242,561" fill="#8B867C"/>
+            <polygon points="260,517 336,528 318,572 242,561" fill="#A19B90"/>
+            <polygon points="336,656 318,700 318,636 336,592" fill="#716C63"/>
+            <polygon points="242,689 318,700 318,636 242,625" fill="#8B867C"/>
+            <polygon points="260,581 336,592 318,636 242,625" fill="#A19B90"/>
+            <polygon points="412,411 394,455 394,391 412,347" fill="#755A38"/>
+            <polygon points="412,347 394,391 394,406 412,362" fill="#679550"/>
+            <polygon points="318,444 394,455 394,391 318,380" fill="#8F6F47"/>
+            <polygon points="318,380 394,391 394,406 318,395" fill="#679550"/>
+            <polygon points="336,336 412,347 394,391 318,380" fill="#71A355"/>
+            <polygon points="412,347 394,391 394,327 412,283" fill="#755A38"/>
+            <polygon points="412,283 394,327 394,342 412,298" fill="#679550"/>
+            <polygon points="318,380 394,391 394,327 318,316" fill="#8F6F47"/>
+            <polygon points="318,316 394,327 394,342 318,331" fill="#679550"/>
+            <polygon points="336,272 412,283 394,327 318,316" fill="#71A355"/>
+            <polygon points="412,475 394,519 394,455 412,411" fill="#6E5334"/>
+            <polygon points="318,508 394,519 394,455 318,444" fill="#86683F"/>
+            <polygon points="336,400 412,411 394,455 318,444" fill="#9A7A52"/>
+            <polygon points="412,539 394,583 394,519 412,475" fill="#716C63"/>
+            <polygon points="318,572 394,583 394,519 318,508" fill="#8B867C"/>
+            <polygon points="336,464 412,475 394,519 318,508" fill="#A19B90"/>
+            <polygon points="412,603 394,647 394,583 412,539" fill="#716C63"/>
+            <polygon points="318,636 394,647 394,583 318,572" fill="#8B867C"/>
+            <polygon points="336,528 412,539 394,583 318,572" fill="#A19B90"/>
+            <polygon points="489,421 470,465 470,401 489,357" fill="#755A38"/>
+            <polygon points="489,357 470,401 470,416 489,372" fill="#679550"/>
+            <polygon points="394,455 470,465 470,401 394,391" fill="#8F6F47"/>
+            <polygon points="394,391 470,401 470,416 394,406" fill="#679550"/>
+            <polygon points="412,347 489,357 470,401 394,391" fill="#71A355"/>
+            <polygon points="489,485 470,529 470,465 489,421" fill="#6E5334"/>
+            <polygon points="394,519 470,529 470,465 394,455" fill="#86683F"/>
+            <polygon points="412,411 489,421 470,465 394,455" fill="#9A7A52"/>
+            <polygon points="489,549 470,593 470,529 489,485" fill="#6E5334"/>
+            <polygon points="394,583 470,593 470,529 394,519" fill="#86683F"/>
+            <polygon points="412,475 489,485 470,529 394,519" fill="#9A7A52"/>
+            <polygon points="166,423 147,467 147,403 166,359" fill="#755A38"/>
+            <polygon points="166,359 147,403 147,418 166,374" fill="#679550"/>
+            <polygon points="71,456 147,467 147,403 71,392" fill="#8F6F47"/>
+            <polygon points="71,392 147,403 147,418 71,408" fill="#679550"/>
+            <polygon points="89,348 166,359 147,403 71,392" fill="#71A355"/>
+            <polygon points="166,359 147,403 147,339 166,295" fill="#755A38"/>
+            <polygon points="166,295 147,339 147,354 166,310" fill="#679550"/>
+            <polygon points="71,392 147,403 147,339 71,328" fill="#8F6F47"/>
+            <polygon points="71,328 147,339 147,354 71,344" fill="#679550"/>
+            <polygon points="89,284 166,295 147,339 71,328" fill="#71A355"/>
+            <polygon points="166,487 147,531 147,467 166,423" fill="#6E5334"/>
+            <polygon points="71,520 147,531 147,467 71,456" fill="#86683F"/>
+            <polygon points="89,412 166,423 147,467 71,456" fill="#9A7A52"/>
+            <polygon points="242,373 236,388 236,366 242,351" fill="#9C742C"/>
+            <polygon points="210,385 236,388 236,366 210,363" fill="#C08F3A"/>
+            <polygon points="216,348 242,351 236,366 210,363" fill="#D9A94F"/>
+            <polygon points="242,433 223,477 223,413 242,369" fill="#755A38"/>
+            <polygon points="242,369 223,413 223,429 242,385" fill="#679550"/>
+            <polygon points="147,467 223,477 223,413 147,403" fill="#8F6F47"/>
+            <polygon points="147,403 223,413 223,429 147,418" fill="#679550"/>
+            <polygon points="166,359 242,369 223,413 147,403" fill="#71A355"/>
+            <polygon points="242,497 223,541 223,477 242,433" fill="#6E5334"/>
+            <polygon points="147,531 223,541 223,477 147,467" fill="#86683F"/>
+            <polygon points="166,423 242,433 223,477 147,467" fill="#9A7A52"/>
+            <polygon points="242,561 223,605 223,541 242,497" fill="#6E5334"/>
+            <polygon points="147,595 223,605 223,541 147,531" fill="#86683F"/>
+            <polygon points="166,487 242,497 223,541 147,531" fill="#9A7A52"/>
+            <polygon points="318,444 300,488 300,424 318,380" fill="#755A38"/>
+            <polygon points="318,380 300,424 300,439 318,395" fill="#679550"/>
+            <polygon points="223,477 300,488 300,424 223,413" fill="#8F6F47"/>
+            <polygon points="223,413 300,424 300,439 223,429" fill="#679550"/>
+            <polygon points="242,369 318,380 300,424 223,413" fill="#71A355"/>
+            <polygon points="318,508 300,552 300,488 318,444" fill="#6E5334"/>
+            <polygon points="223,541 300,552 300,488 223,477" fill="#86683F"/>
+            <polygon points="242,433 318,444 300,488 223,477" fill="#9A7A52"/>
+            <polygon points="318,572 300,616 300,552 318,508" fill="#716C63"/>
+            <polygon points="223,605 300,616 300,552 223,541" fill="#8B867C"/>
+            <polygon points="242,497 318,508 300,552 223,541" fill="#A19B90"/>
+            <polygon points="318,636 300,680 300,616 318,572" fill="#716C63"/>
+            <polygon points="223,669 300,680 300,616 223,605" fill="#8B867C"/>
+            <polygon points="242,561 318,572 300,616 223,605" fill="#A19B90"/>
+            <polygon points="564,331 529,321 529,289 564,299" fill="#BFA87B"/>
+            <polygon points="564,331 582,311 582,279 564,299" fill="#A99368"/>
+            <polygon points="582,279 564,299 529,289 547,269" fill="#D3BE8F"/>
+            <polygon points="394,455 376,499 376,435 394,391" fill="#755A38"/>
+            <polygon points="394,391 376,435 376,450 394,406" fill="#679550"/>
+            <polygon points="300,488 376,499 376,435 300,424" fill="#8F6F47"/>
+            <polygon points="300,424 376,435 376,450 300,439" fill="#679550"/>
+            <polygon points="318,380 394,391 376,435 300,424" fill="#71A355"/>
+            <polygon points="394,519 376,563 376,499 394,455" fill="#6E5334"/>
+            <polygon points="300,552 376,563 376,499 300,488" fill="#86683F"/>
+            <polygon points="318,444 394,455 376,499 300,488" fill="#9A7A52"/>
+            <polygon points="394,583 376,627 376,563 394,519" fill="#6E5334"/>
+            <polygon points="300,616 376,627 376,563 300,552" fill="#86683F"/>
+            <polygon points="318,508 394,519 376,563 300,552" fill="#9A7A52"/>
+            <polygon points="470,465 452,509 452,445 470,401" fill="#755A38"/>
+            <polygon points="470,401 452,445 452,460 470,416" fill="#679550"/>
+            <polygon points="376,499 452,509 452,445 376,435" fill="#8F6F47"/>
+            <polygon points="376,435 452,445 452,460 376,450" fill="#679550"/>
+            <polygon points="394,391 470,401 452,445 376,435" fill="#71A355"/>
+            <polygon points="470,529 452,573 452,509 470,465" fill="#6E5334"/>
+            <polygon points="376,563 452,573 452,509 376,499" fill="#86683F"/>
+            <polygon points="394,455 470,465 452,509 376,499" fill="#9A7A52"/>
+            <polygon points="147,467 129,511 129,447 147,403" fill="#755A38"/>
+            <polygon points="147,403 129,447 129,462 147,418" fill="#679550"/>
+            <polygon points="53,500 129,511 129,447 53,436" fill="#8F6F47"/>
+            <polygon points="53,436 129,447 129,462 53,452" fill="#679550"/>
+            <polygon points="71,392 147,403 129,447 53,436" fill="#71A355"/>
+            <polygon points="223,477 205,521 205,457 223,413" fill="#755A38"/>
+            <polygon points="223,413 205,457 205,473 223,429" fill="#679550"/>
+            <polygon points="129,511 205,521 205,457 129,447" fill="#8F6F47"/>
+            <polygon points="129,447 205,457 205,473 129,462" fill="#679550"/>
+            <polygon points="147,403 223,413 205,457 129,447" fill="#71A355"/>
+            <polygon points="223,541 205,585 205,521 223,477" fill="#6E5334"/>
+            <polygon points="129,575 205,585 205,521 129,511" fill="#86683F"/>
+            <polygon points="147,467 223,477 205,521 129,511" fill="#9A7A52"/>
+            <polygon points="300,488 281,532 281,468 300,424" fill="#755A38"/>
+            <polygon points="300,424 281,468 281,483 300,439" fill="#679550"/>
+            <polygon points="205,521 281,532 281,468 205,457" fill="#8F6F47"/>
+            <polygon points="205,457 281,468 281,483 205,473" fill="#679550"/>
+            <polygon points="223,413 300,424 281,468 205,457" fill="#71A355"/>
+            <polygon points="300,552 281,596 281,532 300,488" fill="#6E5334"/>
+            <polygon points="205,585 281,596 281,532 205,521" fill="#86683F"/>
+            <polygon points="223,477 300,488 281,532 205,521" fill="#9A7A52"/>
+            <polygon points="300,616 281,660 281,596 300,552" fill="#6E5334"/>
+            <polygon points="205,649 281,660 281,596 205,585" fill="#86683F"/>
+            <polygon points="223,541 300,552 281,596 205,585" fill="#9A7A52"/>
+            <polygon points="376,499 358,543 358,479 376,435" fill="#755A38"/>
+            <polygon points="376,435 358,479 358,494 376,450" fill="#679550"/>
+            <polygon points="281,532 358,543 358,479 281,468" fill="#8F6F47"/>
+            <polygon points="281,468 358,479 358,494 281,483" fill="#679550"/>
+            <polygon points="300,424 376,435 358,479 281,468" fill="#71A355"/>
+            <polygon points="376,563 358,607 358,543 376,499" fill="#6E5334"/>
+            <polygon points="281,596 358,607 358,543 281,532" fill="#86683F"/>
+            <polygon points="300,488 376,499 358,543 281,532" fill="#9A7A52"/>
+            <polygon points="452,509 434,553 434,489 452,445" fill="#755A38"/>
+            <polygon points="452,445 434,489 434,504 452,460" fill="#679550"/>
+            <polygon points="358,543 434,553 434,489 358,479" fill="#8F6F47"/>
+            <polygon points="358,479 434,489 434,504 358,494" fill="#679550"/>
+            <polygon points="376,435 452,445 434,489 358,479" fill="#71A355"/>
+            <polygon points="386,395 367,416 367,382 386,362" fill="#6A4A2B"/>
+            <polygon points="331,405 367,416 367,382 331,371" fill="#85603A"/>
+            <polygon points="367,382 331,371 350,351 386,362" fill="#B0824A"/>
+            <polygon points="332,404 316,386 316,358 332,375" fill="#8B867C"/>
+            <polygon points="332,404 363,395 363,366 332,375" fill="#716C63"/>
+            <polygon points="316,358 347,349 363,366 332,375" fill="#A19B90"/>
+            </g></svg>
+            </div>
           </div>
         </div>
       </div>
@@ -926,251 +1215,25 @@
       });
     }
 
-    /* ---------- voxel island (Canvas 2D) ---------- */
-    const stage = document.getElementById("voxel-stage");
-    const canvas = document.getElementById("voxel-canvas");
-    if (stage && canvas && canvas.getContext) {
-      const ctx = canvas.getContext("2d");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const PALETTE = {
-        grass: { top: "#71A355", left: "#8F6F47", right: "#755A38", strip: "#679550" },
-        dirt:  { top: "#9A7A52", left: "#86683F", right: "#6E5334" },
-        stone: { top: "#A19B90", left: "#8B867C", right: "#716C63" },
-        wood:  { top: "#B0824A", left: "#85603A", right: "#6A4A2B" },
-        leaf:  { top: "#679354", left: "#557C46", right: "#436636" },
-        sand:  { top: "#D3BE8F", left: "#BFA87B", right: "#A99368" },
-        amber: { top: "#D9A94F", left: "#C08F3A", right: "#9C742C" }
-      };
-
-      const voxels = [];
-      const add = (x, y, z, type, size = 1) => voxels.push({ x, y, z, type, size });
-
-      // surface layer
-      for (let x = -2; x <= 2; x++)
-        for (let z = -2; z <= 2; z++) add(x, 0, z, "grass");
-      // raised bits
-      add(-1, 1, -1, "grass"); add(1, 1, 0, "grass"); add(-2, 1, 1, "grass");
-      add(2, 0.93, -1, "leaf", 0.85);
-      // underside tapering down to a point
-      for (let x = -2; x <= 2; x++)
-        for (let z = -2; z <= 2; z++) {
-          const d = Math.abs(x) + Math.abs(z);
-          if (d <= 3) add(x, -1, z, "dirt");
-          if (d <= 2) add(x, -2, z, d <= 1 ? "stone" : "dirt");
-          if (d <= 1) add(x, -3, z, "stone");
-        }
-      add(0, -4, 0, "stone");
-      // tree
-      add(-2, 1, -1, "wood"); add(-2, 2, -1, "wood");
-      add(-2, 2.95, -1, "leaf", 0.85);
-      add(-2.85, 2.95, -1, "leaf", 0.85); add(-1.15, 2.95, -1, "leaf", 0.85);
-      add(-2, 2.95, -1.85, "leaf", 0.85); add(-2, 2.95, -0.15, "leaf", 0.85);
-      add(-2, 3.8, -1, "leaf", 0.85);
-      // tiny flowers sitting on the grass (top of a y=0 cube is y=0.5)
-      add(-0.65, 0.67, 0.75, "amber", 0.34);
-      add(1.35, 0.67, -0.55, "leaf", 0.34);
-      add(0.25, 0.62, -1.3, "sand", 0.24);
-
-      const orbiters = [
-        { phase: 0.4, radius: 3.5, y: 2.3, speed: 0.34,  size: 0.52, type: "wood",  spin: 1.5 },
-        { phase: 1.7, radius: 3.7, y: 2.8, speed: -0.27, size: 0.44, type: "stone", spin: -1.2 },
-        { phase: 2.9, radius: 3.4, y: 1.7, speed: 0.42,  size: 0.58, type: "grass", spin: 1.0 },
-        { phase: 4.1, radius: 3.7, y: 2.5, speed: -0.31, size: 0.46, type: "leaf",  spin: 1.8 },
-        { phase: 5.2, radius: 3.4, y: 2.9, speed: 0.29,  size: 0.4,  type: "amber", spin: -1.6 },
-        { phase: 5.9, radius: 3.6, y: 2.0, speed: 0.24,  size: 0.5,  type: "sand",  spin: 1.1 }
-      ];
-
-      let w = 0, h = 0, unit = 32, cx = 0, cy = 0;
-      let yaw = -0.55;
-      let vel = reducedMotion ? 0 : 0.22;
-      let time = 0, last = performance.now();
-      let dragging = false, lastX = 0, lastStamp = 0;
-      let inView = true, needsDraw = true;
-      let curCos = 1, curSin = 0;
-
-      const rotateY = (x, z) => [x * curCos - z * curSin, x * curSin + z * curCos];
-      const depthOf = (x, z) => { const [xr, zr] = rotateY(x, z); return xr + zr; };
-      function project(x, y, z) {
-        const [xr, zr] = rotateY(x, z);
-        return {
-          x: cx + (xr - zr) * 0.8660254 * unit,
-          y: cy + (xr + zr) * 0.5 * unit - y * unit,
-          depth: xr + zr
-        };
-      }
-
-      function drawFace(points, fill, stroke = true) {
-        ctx.beginPath();
-        points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        if (stroke) {
-          ctx.strokeStyle = "rgba(27,25,21,0.14)";
-          ctx.lineWidth = Math.max(1, unit * 0.03);
-          ctx.stroke();
-        }
-      }
-
-      function drawCube(item, px, py, pz, spinAngle) {
-        const palette = PALETTE[item.type] || PALETTE.stone;
-        const hs = item.size / 2;
-        const sc = Math.cos(spinAngle), ss = Math.sin(spinAngle);
-        const center = project(px, py, pz);
-        const toScreen = ([ox, oy, oz]) => {
-          const rx = ox * sc - oz * ss;
-          const rz = ox * ss + oz * sc;
-          return project(px + rx, py + oy, pz + rz);
-        };
-        const faces = {
-          top: [[-hs, hs, -hs], [hs, hs, -hs], [hs, hs, hs], [-hs, hs, hs]],
-          px:  [[hs, -hs, -hs], [hs, -hs, hs], [hs, hs, hs], [hs, hs, -hs]],
-          nx:  [[-hs, -hs, hs], [-hs, -hs, -hs], [-hs, hs, -hs], [-hs, hs, hs]],
-          pz:  [[-hs, -hs, hs], [hs, -hs, hs], [hs, hs, hs], [-hs, hs, hs]],
-          nz:  [[hs, -hs, -hs], [-hs, -hs, -hs], [-hs, hs, -hs], [hs, hs, -hs]]
-        };
-        // visible faces depend on the cube's total rotation (scene yaw + own spin)
-        const totalCos = Math.cos(yaw + spinAngle);
-        const totalSin = Math.sin(yaw + spinAngle);
-        const sumX = totalCos + totalSin;
-        const sumZ = totalCos - totalSin;
-        const sideKey = sumX > 0.001 ? "px" : (sumX < -0.001 ? "nx" : null);
-        const sideKey2 = sumZ > 0.001 ? "pz" : (sumZ < -0.001 ? "nz" : null);
-        [sideKey, sideKey2].forEach(key => {
-          if (!key) return;
-          const pts = faces[key].map(toScreen);
-          const centroidX = pts.reduce((sum, p) => sum + p.x, 0) / pts.length;
-          drawFace(pts, centroidX >= center.x ? palette.right : palette.left);
-          if (item.type === "grass") {
-            // grass blocks: dirt sides with a green strip along the top edge
-            const [bA, bB, tB, tA] = pts;
-            const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-            drawFace([tA, tB, lerp(tB, bB, 0.24), lerp(tA, bA, 0.24)], palette.strip, false);
-          }
+    /* ---------- hero art parallax (transform only — no redraw loop) ---------- */
+    const heroArt = document.getElementById("hero-art");
+    const heroSection = document.querySelector(".hero");
+    if (heroArt && heroSection
+        && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        && window.matchMedia("(pointer: fine)").matches) {
+      let rafId = null;
+      heroSection.addEventListener("pointermove", event => {
+        if (rafId) return;
+        const { clientX, clientY } = event;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          const r = heroSection.getBoundingClientRect();
+          const px = (clientX - r.left) / r.width - 0.5;
+          const py = (clientY - r.top) / r.height - 0.5;
+          heroArt.style.transform = `translate3d(${(px * 14).toFixed(1)}px, ${(py * 10).toFixed(1)}px, 0)`;
         });
-        drawFace(faces.top.map(toScreen), palette.top);
-      }
-
-      function draw() {
-        if (!w || !h) return;
-        curCos = Math.cos(yaw); curSin = Math.sin(yaw);
-        ctx.clearRect(0, 0, w, h);
-
-        const bob = reducedMotion ? 0 : Math.sin(time * 1.15) * 0.07;
-
-        // soft ground shadow
-        const sy = cy + 3.55 * unit;
-        ctx.save();
-        ctx.translate(cx, sy);
-        ctx.scale(1, 0.3);
-        const grad = ctx.createRadialGradient(0, 0, unit * 0.3, 0, 0, unit * 3.1);
-        grad.addColorStop(0, "rgba(58,66,42,0.26)");
-        grad.addColorStop(1, "rgba(58,66,42,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, unit * 3.1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        const drawables = voxels.map(v => ({
-          item: v, x: v.x, y: v.y + bob, z: v.z, spin: 0, depth: depthOf(v.x, v.z)
-        }));
-        orbiters.forEach(spec => {
-          const ang = spec.phase + time * spec.speed;
-          const x = Math.cos(ang) * spec.radius;
-          const z = Math.sin(ang) * spec.radius;
-          const y = spec.y + (reducedMotion ? 0 : Math.sin(time * 0.9 + spec.phase) * 0.18) + bob * 0.5;
-          drawables.push({
-            item: spec, x, y, z,
-            spin: reducedMotion ? spec.phase : time * spec.spin + spec.phase,
-            depth: depthOf(x, z)
-          });
-        });
-        drawables.sort((a, b) => a.depth - b.depth);
-        drawables.forEach(d => drawCube(d.item, d.x, d.y, d.z, d.spin));
-      }
-
-      function resize() {
-        const rect = canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        w = rect.width; h = rect.height;
-        unit = Math.min(w / 12.4, h / 11.9);
-        cx = w / 2; cy = h * 0.54;
-        needsDraw = true;
-        if (reducedMotion) draw();
-      }
-
-      function frame(now) {
-        const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
-        last = now;
-        if (inView || dragging) {
-          if (!reducedMotion) {
-            time += dt;
-            if (!dragging) {
-              vel += (0.22 - vel) * (1 - Math.exp(-dt * 1.8));
-              yaw += vel * dt;
-            }
-            draw();
-          } else if (needsDraw) {
-            draw();
-            needsDraw = false;
-          }
-        }
-        requestAnimationFrame(frame);
-      }
-
-      canvas.addEventListener("pointerdown", event => {
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        dragging = true;
-        lastX = event.clientX;
-        lastStamp = performance.now();
-        vel = 0;
-        canvas.classList.add("dragging");
-        try { canvas.setPointerCapture(event.pointerId); } catch (e) { /* capture is best-effort */ }
-      });
-      canvas.addEventListener("pointermove", event => {
-        if (!dragging) return;
-        const now = performance.now();
-        const dx = event.clientX - lastX;
-        const dts = Math.max(1, now - lastStamp) / 1000;
-        yaw += dx * 0.012;
-        vel = Math.max(-3, Math.min(3, vel * 0.6 + (dx / dts) * 0.012 * 0.4));
-        lastX = event.clientX;
-        lastStamp = now;
-        needsDraw = true;
-      });
-      const endDrag = event => {
-        if (!dragging) return;
-        dragging = false;
-        canvas.classList.remove("dragging");
-        vel = reducedMotion ? 0 : Math.max(-1.2, Math.min(1.2, vel));
-        try { canvas.releasePointerCapture(event.pointerId); } catch (e) { /* already released */ }
-      };
-      canvas.addEventListener("pointerup", endDrag);
-      canvas.addEventListener("pointercancel", endDrag);
-
-      canvas.addEventListener("keydown", event => {
-        if (event.key === "ArrowLeft") { yaw -= 0.18; vel = 0; needsDraw = true; event.preventDefault(); }
-        if (event.key === "ArrowRight") { yaw += 0.18; vel = 0; needsDraw = true; event.preventDefault(); }
-      });
-
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(entries => {
-          inView = entries[0].isIntersecting;
-          last = performance.now();
-          needsDraw = true;
-        }, { threshold: 0.04 }).observe(stage);
-      }
-      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
-      window.addEventListener("resize", resize, { passive: true });
-
-      resize();
-      requestAnimationFrame(frame);
+      }, { passive: true });
+      heroSection.addEventListener("pointerleave", () => { heroArt.style.transform = ""; });
     }
   </script>
 </body>
